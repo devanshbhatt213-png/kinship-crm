@@ -1,0 +1,188 @@
+import type { MiddlewareHandler } from 'hono'
+
+import type { AppContext } from './env'
+
+// Schema lives with the Worker: D1 has no migration tool on Freebuff Sites, so
+// tables are created on the first request of each isolate (cheap: one batch of
+// IF NOT EXISTS statements). Add new statements at the end for new columns or
+// tables; never edit existing ones in place once deployed.
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS workspaces (\n    owner_sub TEXT PRIMARY KEY,\n    name TEXT NOT NULL,\n    seeded_at INTEGER,\n    created_at INTEGER NOT NULL\n  )`,
+  `CREATE TABLE IF NOT EXISTS companies (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    name TEXT NOT NULL,\n    domain TEXT,\n    industry TEXT,\n    size TEXT,\n    location TEXT,\n    hue INTEGER NOT NULL DEFAULT 220,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  )`,
+  `CREATE INDEX IF NOT EXISTS companies_owner ON companies(owner_sub, name)`,
+  `CREATE TABLE IF NOT EXISTS contacts (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    company_id TEXT,\n    first_name TEXT NOT NULL,\n    last_name TEXT NOT NULL DEFAULT '',\n    email TEXT,\n    phone TEXT,\n    title TEXT,\n    status TEXT NOT NULL DEFAULT 'lead',\n    avatar_key TEXT,\n    hue INTEGER NOT NULL DEFAULT 220,\n    last_activity_at INTEGER NOT NULL,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  )`,
+  `CREATE INDEX IF NOT EXISTS contacts_owner ON contacts(owner_sub, last_activity_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS contacts_company ON contacts(owner_sub, company_id)`,
+  `CREATE TABLE IF NOT EXISTS deals (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    title TEXT NOT NULL,\n    company_id TEXT,\n    contact_id TEXT,\n    value INTEGER NOT NULL DEFAULT 0,\n    stage TEXT NOT NULL DEFAULT 'lead',\n    position REAL NOT NULL DEFAULT 0,\n    close_date TEXT,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  )`,
+  `CREATE INDEX IF NOT EXISTS deals_owner ON deals(owner_sub, stage, position)`,
+  `CREATE TABLE IF NOT EXISTS activities (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    body TEXT NOT NULL,\n    contact_id TEXT,\n    deal_id TEXT,\n    company_id TEXT,\n    created_at INTEGER NOT NULL\n  )`,
+  `CREATE INDEX IF NOT EXISTS activities_owner ON activities(owner_sub, created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS activities_contact ON activities(owner_sub, contact_id, created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS activities_deal ON activities(owner_sub, deal_id, created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS tasks (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    title TEXT NOT NULL,\n    due_at INTEGER,\n    done_at INTEGER,\n    contact_id TEXT,\n    deal_id TEXT,\n    created_at INTEGER NOT NULL\n  )`,
+  `CREATE INDEX IF NOT EXISTS tasks_owner ON tasks(owner_sub, done_at, due_at)`,
+  `CREATE TABLE IF NOT EXISTS files (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    key TEXT NOT NULL,\n    name TEXT NOT NULL,\n    size INTEGER NOT NULL,\n    mime TEXT NOT NULL,\n    contact_id TEXT,\n    deal_id TEXT,\n    company_id TEXT,\n    created_at INTEGER NOT NULL\n  )`,
+  `CREATE INDEX IF NOT EXISTS files_owner ON files(owner_sub, created_at DESC)`,
+]
+
+const ready = new WeakMap<D1Database, Promise<void>>()
+
+export function ensureSchema(db: D1Database): Promise<void> {
+  let pending = ready.get(db)
+  if (!pending) {
+    pending = db.batch(SCHEMA.map((sql) => db.prepare(sql))).then(() => undefined).catch((error) => {
+      ready.delete(db)
+      throw error
+    })
+    ready.set(db, pending)
+  }
+  return pending
+}
+
+/** Rejects early with a clear message when the database binding is missing. */
+export const requireDb: MiddlewareHandler<AppContext> = async (c, next) => {
+  const db = c.env.DB
+  if (!db) {
+    return c.json(
+      { error: 'database_missing', message: 'No database is attached yet. Add D1 storage named DB and redeploy.' },
+      503,
+    )
+  }
+  await ensureSchema(db)
+  c.set('db', db)
+  await next()
+}
+
+export const id = () => crypto.randomUUID()
+export const now = () => Date.now()
+
+export function hueFor(text: string): number {
+  let h = 0
+  for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) % 360
+  return h
+}
+
+type Row = Record<string, unknown>
+
+export function mapCompany(r: Row) {
+  return {
+    id: r.id as string,
+    name: r.name as string,
+    domain: (r.domain as string | null) ?? null,
+    industry: (r.industry as string | null) ?? null,
+    size: (r.size as string | null) ?? null,
+    location: (r.location as string | null) ?? null,
+    hue: Number(r.hue ?? 220),
+    createdAt: Number(r.created_at),
+    updatedAt: Number(r.updated_at),
+    ...(r.contact_count !== undefined ? { contactCount: Number(r.contact_count) } : {}),
+    ...(r.deal_count !== undefined ? { dealCount: Number(r.deal_count) } : {}),
+    ...(r.open_value !== undefined ? { openValue: Number(r.open_value ?? 0) } : {}),
+  }
+}
+
+export function mapContact(r: Row) {
+  return {
+    id: r.id as string,
+    companyId: (r.company_id as string | null) ?? null,
+    companyName: (r.company_name as string | null) ?? null,
+    firstName: r.first_name as string,
+    lastName: (r.last_name as string) ?? '',
+    email: (r.email as string | null) ?? null,
+    phone: (r.phone as string | null) ?? null,
+    title: (r.title as string | null) ?? null,
+    status: r.status as 'lead' | 'active' | 'customer' | 'churned',
+    avatarKey: (r.avatar_key as string | null) ?? null,
+    hue: Number(r.hue ?? 220),
+    lastActivityAt: Number(r.last_activity_at),
+    createdAt: Number(r.created_at),
+    updatedAt: Number(r.updated_at),
+  }
+}
+
+export function mapDeal(r: Row) {
+  return {
+    id: r.id as string,
+    title: r.title as string,
+    companyId: (r.company_id as string | null) ?? null,
+    companyName: (r.company_name as string | null) ?? null,
+    contactId: (r.contact_id as string | null) ?? null,
+    contactName: (r.contact_name as string | null) ?? null,
+    contactHue: r.contact_hue === null || r.contact_hue === undefined ? null : Number(r.contact_hue),
+    value: Number(r.value ?? 0),
+    stage: r.stage as 'lead' | 'qualified' | 'proposal' | 'negotiation' | 'won' | 'lost',
+    position: Number(r.position ?? 0),
+    closeDate: (r.close_date as string | null) ?? null,
+    createdAt: Number(r.created_at),
+    updatedAt: Number(r.updated_at),
+  }
+}
+
+export function mapActivity(r: Row) {
+  return {
+    id: r.id as string,
+    kind: r.kind as 'note' | 'call' | 'email' | 'meeting' | 'stage' | 'file' | 'created',
+    body: r.body as string,
+    contactId: (r.contact_id as string | null) ?? null,
+    dealId: (r.deal_id as string | null) ?? null,
+    companyId: (r.company_id as string | null) ?? null,
+    contactName: (r.contact_name as string | null) ?? null,
+    dealTitle: (r.deal_title as string | null) ?? null,
+    createdAt: Number(r.created_at),
+  }
+}
+
+export function mapTask(r: Row) {
+  return {
+    id: r.id as string,
+    title: r.title as string,
+    dueAt: r.due_at === null || r.due_at === undefined ? null : Number(r.due_at),
+    doneAt: r.done_at === null || r.done_at === undefined ? null : Number(r.done_at),
+    contactId: (r.contact_id as string | null) ?? null,
+    dealId: (r.deal_id as string | null) ?? null,
+    contactName: (r.contact_name as string | null) ?? null,
+    dealTitle: (r.deal_title as string | null) ?? null,
+    createdAt: Number(r.created_at),
+  }
+}
+
+export function mapFile(r: Row) {
+  return {
+    id: r.id as string,
+    name: r.name as string,
+    size: Number(r.size),
+    mime: r.mime as string,
+    contactId: (r.contact_id as string | null) ?? null,
+    dealId: (r.deal_id as string | null) ?? null,
+    companyId: (r.company_id as string | null) ?? null,
+    createdAt: Number(r.created_at),
+  }
+}
+
+export const CONTACT_SELECT = `
+  SELECT c.*, co.name AS company_name
+  FROM contacts c LEFT JOIN companies co ON co.id = c.company_id AND co.owner_sub = c.owner_sub`
+
+export const DEAL_SELECT = `
+  SELECT d.*, co.name AS company_name,
+    CASE WHEN ct.id IS NULL THEN NULL ELSE ct.first_name || ' ' || ct.last_name END AS contact_name,
+    ct.hue AS contact_hue
+  FROM deals d
+  LEFT JOIN companies co ON co.id = d.company_id AND co.owner_sub = d.owner_sub
+  LEFT JOIN contacts ct ON ct.id = d.contact_id AND ct.owner_sub = d.owner_sub`
+
+export const ACTIVITY_SELECT = `
+  SELECT a.*,
+    CASE WHEN ct.id IS NULL THEN NULL ELSE ct.first_name || ' ' || ct.last_name END AS contact_name,
+    d.title AS deal_title
+  FROM activities a
+  LEFT JOIN contacts ct ON ct.id = a.contact_id AND ct.owner_sub = a.owner_sub
+  LEFT JOIN deals d ON d.id = a.deal_id AND d.owner_sub = a.owner_sub`
+
+export const TASK_SELECT = `
+  SELECT t.*,
+    CASE WHEN ct.id IS NULL THEN NULL ELSE ct.first_name || ' ' || ct.last_name END AS contact_name,
+    d.title AS deal_title
+  FROM tasks t
+  LEFT JOIN contacts ct ON ct.id = t.contact_id AND ct.owner_sub = t.owner_sub
+  LEFT JOIN deals d ON d.id = t.deal_id AND d.owner_sub = t.owner_sub`
