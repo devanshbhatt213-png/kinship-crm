@@ -458,7 +458,8 @@ export function systemPrompt(profile: UserRecord, today = new Date()): string {
 }
 
 /**
- * Runs the tool-calling loop against the OpenAI Chat Completions API.
+ * Runs the tool-calling loop against an OpenAI-compatible Chat Completions API
+ * (OpenAI, Groq and similar providers).
  * Returns the assistant reply and a list of changes it made.
  */
 export async function runKinshipAgent(input: {
@@ -470,7 +471,7 @@ export async function runKinshipAgent(input: {
   message: string
 }): Promise<{ content: string; actions: string[] }> {
   const { env, db, owner, profile, history, message } = input
-  if (!aiConfigured(env)) throw new AgentError(503, 'The AI agent is not connected yet. Add an OpenAI API key on the server.', 'ai_not_configured')
+  if (!aiConfigured(env)) throw new AgentError(503, 'The AI agent is not connected yet. Add an AI API key on the server.', 'ai_not_configured')
   const model = aiModel(env)
   const baseUrl = (env.OPENAI_BASE_URL?.trim() || 'https://api.openai.com/v1').replace(/\/+$/, '')
   const messages: ChatMessage[] = [
@@ -489,7 +490,7 @@ export async function runKinshipAgent(input: {
       store: false,
       max_completion_tokens: 2000,
     }
-    if (/^(gpt-5|gpt-6|o[1-4])/i.test(model)) body.reasoning_effort = 'low'
+    if (/^(?:openai\/)?(?:gpt-5|gpt-6|gpt-oss|o[1-4])/i.test(model)) body.reasoning_effort = 'low'
 
     let response: Response
     try {
@@ -512,10 +513,10 @@ export async function runKinshipAgent(input: {
       }
       console.error('AI request refused', response.status, detail)
       if (response.status === 401 || response.status === 403) {
-        throw new AgentError(503, 'The AI service rejected the server credentials. Check the OpenAI API key.', 'ai_not_configured')
+        throw new AgentError(503, 'The AI service rejected the server credentials. Check the AI API key.', 'ai_not_configured')
       }
       if (response.status === 429) {
-        throw new AgentError(503, 'The AI service is busy right now. Try again in a moment.', 'ai_busy')
+        throw new AgentError(503, 'The AI service has reached its usage limit right now. Please try again later.', 'ai_busy')
       }
       throw new AgentError(502, 'The AI service returned an error. Try again in a moment.', 'ai_failed')
     }
