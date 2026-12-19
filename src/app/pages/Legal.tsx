@@ -276,7 +276,7 @@ export function LegalDoc() {
 
             {isStaticSite && (
               <p className="mt-8 text-[12.5px] leading-relaxed text-[#6c6a7e]">
-                This page is hosted as part of the public Kinship website on GitHub Pages. The signed-in workspace runs separately on its application server.
+                This page is part of the public Kinship website on GitHub Pages. The signed-in workspace is not hosted here. It needs its own application server.
               </p>
             )}
           </article>
