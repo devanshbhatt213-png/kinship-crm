@@ -77,8 +77,8 @@ between the "Why it feels different" section and the privacy section.
 
 - **Opt-in.** No ad script, tag or cookie loads until the visitor clicks
   **Allow ads**. The choice is stored in local storage under
-  `kinship-ads-consent-v1`; **Turn off ads** removes the script again. The
-  choice is saved per browser, not per account.
+  `kinship-ads-consent-v1`; **Turn off ads** removes the ad unit and stops new
+  ad requests. The choice is saved per browser, not per account.
 - **Non-personalized requests.** Before pushing, the page sets
   `adsbygoogle.requestNonPersonalizedAds = 1`. Workspace data is never sent to
   Google.
@@ -107,9 +107,10 @@ To turn ads on:
 3. Set the two variables above, then rebuild and redeploy the Worker site and
    the Pages site.
 4. For visitors in the EEA, UK and Switzerland, Google requires a
-   Google-certified consent management platform (CMP) before serving ads. Add
-   one before enabling AdSense for those regions, or limit ad serving to other
-   regions until then.
+   Google-certified consent management platform (CMP) before serving ads. The
+   Allow ads prompt in `AdSlot.tsx` is not a certified CMP. Add one before
+   enabling AdSense for those regions, or use AdSense's geographic controls
+   to limit ad serving to other regions until then.
 
 ## Deploy
 
