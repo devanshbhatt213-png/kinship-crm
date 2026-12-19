@@ -13,7 +13,8 @@ export interface Env {
   // Sign in with Google (Google Auth Platform web client).
   GOOGLE_CLIENT_ID?: string
   GOOGLE_CLIENT_SECRET?: string
-  // AI agent (OpenAI API).
+  // AI agent (any OpenAI-compatible Chat Completions API). The OPENAI_* names
+  // are kept for compatibility; production uses Groq through these settings.
   OPENAI_API_KEY?: string
   OPENAI_MODEL?: string
   OPENAI_BASE_URL?: string

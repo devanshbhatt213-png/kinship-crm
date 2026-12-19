@@ -5,6 +5,10 @@
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 APP_ORIGIN=http://localhost:5173
-# AI agent (OpenAI API). OPENAI_MODEL is optional; the default is gpt-6.3-astra.
+# AI agent. Any OpenAI-compatible Chat Completions API works; these variables
+# keep the OPENAI_* names. Production uses Groq: set OPENAI_BASE_URL to
+# https://api.groq.com/openai/v1 and OPENAI_MODEL to openai/gpt-oss-120b.
+# Without these values the agent targets OpenAI and gpt-6.3-astra.
 OPENAI_API_KEY=
 OPENAI_MODEL=
+OPENAI_BASE_URL=
