@@ -369,7 +369,7 @@ function SecuritySection() {
     {
       icon: Cookie,
       title: 'Nothing extra in the background',
-      copy: 'No analytics scripts, no data selling and no AI training on your workspace. Google ads load only on public pages after you choose Allow ads, never inside your workspace. The AI agent only sends OpenAI the records it needs to answer you.',
+      copy: 'No analytics scripts, no data selling and no AI training on your workspace. Google ads load only on public pages after you choose Allow ads, never inside your workspace. The AI agent only sends Groq the records it needs to answer you.',
     },
     {
       icon: FileText,
@@ -435,7 +435,7 @@ function SecuritySection() {
               )
             })}
             <p className="mt-7 border-t border-white/10 pt-5 text-[12px] leading-relaxed text-[#f6f4fa]/40">
-              Runs on Cloudflare Workers, D1 and R2, with sign-in through Google and an AI agent powered by OpenAI. The public website is static and holds no workspace data.
+              Runs on Cloudflare Workers, D1 and R2, with sign-in through Google and an AI agent powered by Groq. The public website is static and holds no workspace data.
             </p>
           </div>
         </div>
@@ -457,13 +457,13 @@ function FaqSection() {
     },
     {
       q: 'Is there an AI agent?',
-      a: 'Yes. The AI Agent page uses OpenAI models to answer questions about your workspace and, when you ask, create tasks, add notes or move a deal stage. It only reads your own records, only changes data when you ask, and keeps the chat in your workspace. AI replies can be wrong, so check important details. Clear the chat any time with New chat.',
+      a: 'Yes. The AI Agent page uses Groq-hosted AI models to answer questions about your workspace and, when you ask, create tasks, add notes or move a deal stage. It only reads your own records, only changes data when you ask, and keeps the chat in your workspace. AI replies can be wrong, so check important details. Clear the chat any time with New chat.',
     },
     {
       q: 'Who can see my data?',
       a: (
         <>
-          Only you, through your signed-in account. Every record is tied to your account identifier and scoped to it on the server. When you use the AI agent, the records it looks up are sent to OpenAI to write the reply, and OpenAI does not train its models on API data. We do not sell data. Ads run on public pages only, and only after you choose to allow them; your workspace never shows ads. The{' '}
+          Only you, through your signed-in account. Every record is tied to your account identifier and scoped to it on the server. When you use the AI agent, the records it looks up are sent to Groq to write the reply, and Groq does not use that data to train its models. We do not sell data. Ads run on public pages only, and only after you choose to allow them; your workspace never shows ads. The{' '}
           <Link to="/legal/privacy" className="faq-link">
             Privacy Policy
           </Link>{' '}
@@ -505,7 +505,7 @@ function FaqSection() {
     },
     {
       q: 'Where is my data stored?',
-      a: 'Workspace records are stored in Cloudflare D1, and attached files are stored in Cloudflare R2. Sign-in is handled by Google. When you use the AI agent, requests and the records it looks up are processed by OpenAI. The public landing page and legal center are static files hosted on GitHub Pages and contain no workspace data.',
+      a: 'Workspace records are stored in Cloudflare D1, and attached files are stored in Cloudflare R2. Sign-in is handled by Google. When you use the AI agent, requests and the records it looks up are processed by Groq. The public landing page and legal center are static files hosted on GitHub Pages and contain no workspace data.',
     },
   ]
 
