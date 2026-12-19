@@ -45,7 +45,7 @@ on the public site:
 
 ```sh
 bun x vite --mode pages --host 127.0.0.1 --port 5173
-# open http://127.0.0.1:5173/kinship-crm/
+# open http://127.0.0.1:5173/
 ```
 
 ## Build
@@ -55,9 +55,10 @@ bun run build        # full app: dist/client (assets) + dist/crm/index.js (Worke
 bun run build:pages  # static public site only: dist-pages/ (landing + legal)
 ```
 
-`build:pages` sets the base path to `/kinship-crm/` and writes `404.html`,
-`.nojekyll` and static folders for the legal routes into `dist-pages/`. Set
-`BASE_PATH` if the repository is renamed.
+`build:pages` sets the base path to `/` for the custom domain and writes
+`404.html`, `.nojekyll` and static folders for the legal routes into
+`dist-pages/`. Set `BASE_PATH=/kinship-crm/` only if you need to serve the site
+from the old GitHub project URL.
 
 ## Deploy
 
@@ -67,7 +68,22 @@ The workflow in `.github/workflows/pages.yml` builds `dist-pages` on every push
 to `main` and deploys it with GitHub Pages Actions. In the repository settings,
 set **Pages → Build and deployment → Source** to **GitHub Actions** once.
 
-The published site is `https://<owner>.github.io/kinship-crm/`.
+The published site is `https://kinshipcrm.devs.li/`. The default
+`https://devanshbhatt213-png.github.io/kinship-crm/` address redirects to the
+custom domain once the domain is connected.
+
+The custom domain is a free subdomain licensed from [DEVS.LI](https://devs.li/),
+not a domain owned by this project. With GitHub Actions publishing, GitHub keeps
+the domain in **Settings → Pages → Custom domain** and ignores any `CNAME` file,
+so the repository has no `CNAME` file. The record is managed in the
+[DEVS.LI dashboard](https://devs.li/dashboard):
+
+| Type | Name | Value | TTL |
+| --- | --- | --- | --- |
+| CNAME | `kinshipcrm.devs.li` | `devanshbhatt213-png.github.io` | 1800 |
+
+After the DNS check passes and GitHub issues the certificate, turn on
+**Enforce HTTPS**.
 
 ### Full workspace on Cloudflare Workers
 

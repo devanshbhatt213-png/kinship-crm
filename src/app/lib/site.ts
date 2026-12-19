@@ -4,7 +4,7 @@
 
 export const isStaticSite = import.meta.env.MODE === 'pages'
 
-export const SITE_URL = 'https://devanshbhatt213-png.github.io/kinship-crm/'
+export const SITE_URL = 'https://kinshipcrm.devs.li/'
 export const REPO_URL = 'https://github.com/devanshbhatt213-png/kinship-crm'
 export const ISSUES_URL = `${REPO_URL}/issues`
 export const ADVISORY_URL = `${REPO_URL}/security/advisories/new`

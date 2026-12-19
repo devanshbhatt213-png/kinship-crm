@@ -25,8 +25,7 @@ Use test accounts and redact values where possible.
 
 In scope:
 
-- The public site at `https://devanshbhatt213-png.github.io/kinship-crm/` and
-  the legal pages.
+- The public site at `https://kinshipcrm.devs.li/` and the legal pages.
 - The `/api/*` endpoints and `/app/*` workspace when deployed with the
   Cloudflare Worker backend.
 - Authentication and session handling, authorization between accounts, file
