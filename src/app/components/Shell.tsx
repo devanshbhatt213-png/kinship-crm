@@ -1,4 +1,4 @@
-import { Building2, CheckSquare, Handshake, LayoutGrid, Menu as MenuIcon, Search, Settings, Users, X } from 'lucide-react'
+import { Building2, CheckSquare, Handshake, LayoutGrid, Menu as MenuIcon, Search, Settings, Sparkles, Users, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 
@@ -13,6 +13,7 @@ const links = [
   { to: '/app/companies', label: 'Companies', icon: Building2 },
   { to: '/app/deals', label: 'Deals', icon: Handshake },
   { to: '/app/tasks', label: 'Tasks', icon: CheckSquare },
+  { to: '/app/agent', label: 'AI Agent', icon: Sparkles },
 ]
 
 export function Shell() {
@@ -47,7 +48,7 @@ export function Shell() {
             <path d="M14 14.5c.5-2 1.8-3 3-3s2.5 1 3 3z" />
           </svg>
         </span>
-        <span className="truncate text-[14px] font-semibold tracking-tight">{me?.workspace.name ?? 'Your Company'}</span>
+        <span className="truncate text-[14px] font-semibold tracking-tight">{me?.workspace?.name ?? 'Your workspace'}</span>
       </div>
 
       <button
@@ -114,7 +115,7 @@ export function Shell() {
         <button type="button" aria-label="Open menu" onClick={() => setMobileOpen(true)} className="grid size-9 place-items-center rounded-control">
           <MenuIcon className="size-5" />
         </button>
-        <span className="text-[14px] font-semibold">{me?.workspace.name ?? 'Your Company'}</span>
+        <span className="text-[14px] font-semibold">{me?.workspace?.name ?? 'Your workspace'}</span>
         <button type="button" aria-label="Search" onClick={() => setPaletteOpen(true)} className="grid size-9 place-items-center rounded-control">
           <Search className="size-5" />
         </button>

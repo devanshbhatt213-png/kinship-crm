@@ -6,6 +6,7 @@ import { Shell } from './components/Shell'
 import { Spinner, ToastProvider } from './components/ui'
 import { ApiError, useMe } from './lib/api'
 import { isStaticSite } from './lib/site'
+import { Agent } from './pages/Agent'
 import { Companies } from './pages/Companies'
 import { CompanyDetail } from './pages/CompanyDetail'
 import { ContactDetail } from './pages/ContactDetail'
@@ -13,6 +14,7 @@ import { Contacts } from './pages/Contacts'
 import { Deals } from './pages/Deals'
 import { Landing } from './pages/Landing'
 import { LegalDoc, LegalHub, LegalLayout } from './pages/Legal'
+import { Onboarding } from './pages/Onboarding'
 import { Overview } from './pages/Overview'
 import { Settings } from './pages/Settings'
 import { SetupNeeded, SignIn } from './pages/SignIn'
@@ -24,6 +26,7 @@ const client = new QueryClient({
 
 function Gate() {
   const me = useMe()
+  const location = useLocation()
   if (me.isLoading) {
     return (
       <div className="grid h-full place-items-center">
@@ -36,6 +39,12 @@ function Gate() {
     if (me.error.status === 503) return <SetupNeeded message={me.error.message} />
   }
   if (me.error) return <SetupNeeded message={me.error.message} />
+  if (me.data) {
+    const onboarded = me.data.user.onboarded
+    const onOnboarding = location.pathname === '/app/onboarding'
+    if (!onboarded && !onOnboarding) return <Navigate to="/app/onboarding" replace />
+    if (onboarded && onOnboarding) return <Navigate to="/app" replace />
+  }
   return <Outlet />
 }
 
@@ -88,6 +97,7 @@ export function App() {
             </Route>
             {!isStaticSite && (
               <Route path="/app" element={<Gate />}>
+                <Route path="onboarding" element={<Onboarding />} />
                 <Route element={<Shell />}>
                   <Route index element={<Overview />} />
                   <Route path="contacts" element={<Contacts />} />
@@ -96,6 +106,7 @@ export function App() {
                   <Route path="companies/:id" element={<CompanyDetail />} />
                   <Route path="deals" element={<Deals />} />
                   <Route path="tasks" element={<Tasks />} />
+                  <Route path="agent" element={<Agent />} />
                   <Route path="settings" element={<Settings />} />
                   <Route path="*" element={<Navigate to="/app" replace />} />
                 </Route>

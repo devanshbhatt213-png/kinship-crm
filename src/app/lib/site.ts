@@ -9,7 +9,10 @@ export const ISSUES_URL = `${REPO_URL}/issues`
 export const ADVISORY_URL = `${REPO_URL}/security/advisories/new`
 export const GITHUB_PROFILE_URL = 'https://github.com/devanshbhatt213-png'
 
-export const APP_ENTRY = isStaticSite ? '/#product' : '/app'
-export const APP_ENTRY_LABEL = isStaticSite ? 'Explore the workspace' : 'Open your workspace'
+// The public site is static on GitHub Pages, so its calls to action link to the
+// live workspace on the Worker instead of a React route.
+export const WORKSPACE_URL = 'https://crm-97gqwj.freebuff.site/app'
+export const APP_ENTRY = isStaticSite ? WORKSPACE_URL : '/app'
+export const APP_ENTRY_LABEL = 'Open your workspace'
 export const EFFECTIVE_DATE = 'December 19, 2026'
 export const EFFECTIVE_DATE_ISO = '2026-12-19'

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import type { Activity, Company, Contact, Deal, Me, Overview, StoredFile, Task } from '../../shared/types'
+import type { Activity, AgentMessage, AuthStatus, Company, Contact, Deal, Me, Overview, StoredFile, Task } from '../../shared/types'
 
 export class ApiError extends Error {
   constructor(
@@ -42,6 +42,8 @@ export async function api<T>(path: string, init?: RequestInit & { json?: unknown
 
 // Queries
 
+export const useAuthStatus = () =>
+  useQuery({ queryKey: ['authStatus'], queryFn: () => api<AuthStatus>('/auth/status'), retry: false, staleTime: 60_000 })
 export const useMe = () => useQuery({ queryKey: ['me'], queryFn: () => api<Me>('/me'), retry: false, staleTime: 60_000 })
 export const useOverview = () => useQuery({ queryKey: ['overview'], queryFn: () => api<Overview>('/overview') })
 
@@ -96,6 +98,14 @@ export const useDeal = (id: string | null) =>
     enabled: Boolean(id),
   })
 export const useTasks = () => useQuery({ queryKey: ['tasks'], queryFn: () => api<{ items: Task[] }>('/tasks') })
+
+export interface AgentMessagesResponse {
+  items: AgentMessage[]
+  configured: boolean
+  model: string | null
+}
+export const useAgentMessages = () =>
+  useQuery({ queryKey: ['agent'], queryFn: () => api<AgentMessagesResponse>('/agent/messages'), retry: false, staleTime: 0 })
 
 export const useSearch = (q: string) =>
   useQuery({

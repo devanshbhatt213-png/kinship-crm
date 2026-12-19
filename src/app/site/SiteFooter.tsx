@@ -28,13 +28,13 @@ export function SiteFooter() {
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-[#f6f4fa]/55">
               Contacts, companies, deals, notes, tasks and files, gathered into one quiet workspace.
             </p>
-            <Link
-              to={APP_ENTRY}
+            <a
+              href={APP_ENTRY}
               className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-[#f6f4fa] px-5 text-[13.5px] font-semibold text-[#12112a] transition-colors hover:bg-white"
             >
               {APP_ENTRY_LABEL}
               <ArrowUpRight className="size-4" />
-            </Link>
+            </a>
           </div>
 
           <div className="grid gap-10 sm:grid-cols-3">

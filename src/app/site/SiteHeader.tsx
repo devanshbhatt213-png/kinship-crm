@@ -71,13 +71,13 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              to={APP_ENTRY}
+            <a
+              href={APP_ENTRY}
               className="hidden h-10 items-center gap-1.5 rounded-full bg-[#f6f4fa] px-5 text-[13.5px] font-semibold text-[#12112a] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-white sm:inline-flex"
             >
               {APP_ENTRY_LABEL}
               <ArrowUpRight className="size-4" />
-            </Link>
+            </a>
             <button
               type="button"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -108,14 +108,14 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
             ))}
           </nav>
           <div className="mt-auto flex flex-col gap-3 pt-10">
-            <Link
-              to={APP_ENTRY}
+            <a
+              href={APP_ENTRY}
               onClick={() => setOpen(false)}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#f6f4fa] px-6 text-[14px] font-semibold text-[#12112a]"
             >
               {APP_ENTRY_LABEL}
               <ArrowUpRight className="size-4" />
-            </Link>
+            </a>
             <a href={REPO_URL} target="_blank" rel="noreferrer" className="text-center text-[13px] text-[#f6f4fa]/55 hover:text-[#f6f4fa]">
               View the project on GitHub
             </a>
