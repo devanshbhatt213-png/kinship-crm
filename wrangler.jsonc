@@ -9,7 +9,9 @@
     "run_worker_first": true
   },
   // Local development bindings. Freebuff Sites attaches the real DB and FILES
-  // bindings on deploy (sites_add_storage), and injects the FREEBUFF_* vars.
+  // bindings on deploy (sites_setup add_storage). Sign-in and AI secrets
+  // (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, OPENAI_API_KEY) go in .dev.vars
+  // locally or in Sites secrets in production.
   "d1_databases": [
     { "binding": "DB", "database_name": "crm", "database_id": "00000000-0000-0000-0000-000000000000" }
   ],

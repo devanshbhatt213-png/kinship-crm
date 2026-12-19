@@ -95,6 +95,47 @@ const SCHEMA = [
     created_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS files_owner ON files(owner_sub, created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS users (
+    sub TEXT PRIMARY KEY,
+    email TEXT,
+    name TEXT,
+    picture TEXT,
+    role TEXT,
+    company TEXT,
+    company_size TEXT,
+    goal TEXT,
+    onboarded_at INTEGER,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS sessions (
+    token_hash TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner_sub)`,
+  `CREATE TABLE IF NOT EXISTS oauth_states (
+    state TEXT PRIMARY KEY,
+    verifier TEXT NOT NULL,
+    return_to TEXT NOT NULL,
+    expires_at INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS agent_messages (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    actions TEXT,
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS agent_messages_owner ON agent_messages(owner_sub, created_at)`,
+  `CREATE TABLE IF NOT EXISTS agent_usage (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS agent_usage_owner ON agent_usage(owner_sub, created_at)`,
 ]
 
 const ready = new WeakMap<D1Database, Promise<void>>()

@@ -254,7 +254,7 @@ export async function clearWorkspace(db: D1Database, owner: string, bucket?: R2B
     for (let i = 0; i < keys.length; i += 100) await bucket.delete(keys.slice(i, i + 100))
   }
   await db.batch(
-    ['activities', 'tasks', 'files', 'deals', 'contacts', 'companies'].map((table) =>
+    ['activities', 'tasks', 'files', 'deals', 'contacts', 'companies', 'agent_messages'].map((table) =>
       db.prepare(`DELETE FROM ${table} WHERE owner_sub = ?`).bind(owner),
     ),
   )
