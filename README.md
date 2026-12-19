@@ -24,7 +24,8 @@ The repository contains two parts that share one codebase:
 
 In the static GitHub Pages build, the `/app` routes are left out and the main
 call to action scrolls to the product tour instead. Direct legal links work
-through the generated `404.html` fallback.
+through static folders generated for each legal route; other unknown paths use
+the `404.html` fallback.
 
 ## Run locally
 
@@ -54,8 +55,9 @@ bun run build        # full app: dist/client (assets) + dist/crm/index.js (Worke
 bun run build:pages  # static public site only: dist-pages/ (landing + legal)
 ```
 
-`build:pages` sets the base path to `/kinship-crm/` and writes `404.html` and
-`.nojekyll` into `dist-pages/`. Set `BASE_PATH` if the repository is renamed.
+`build:pages` sets the base path to `/kinship-crm/` and writes `404.html`,
+`.nojekyll` and static folders for the legal routes into `dist-pages/`. Set
+`BASE_PATH` if the repository is renamed.
 
 ## Deploy
 

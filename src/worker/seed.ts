@@ -239,7 +239,20 @@ export async function seedWorkspace(db: D1Database, owner: string) {
   for (let i = 0; i < statements.length; i += 40) await db.batch(statements.slice(i, i + 40))
 }
 
-export async function clearWorkspace(db: D1Database, owner: string) {
+export async function clearWorkspace(db: D1Database, owner: string, bucket?: R2Bucket) {
+  // Remove stored objects first so a storage failure leaves the database rows
+  // in place and the clear can be retried.
+  if (bucket) {
+    const [stored, avatars] = await db.batch([
+      db.prepare(`SELECT key FROM files WHERE owner_sub = ?`).bind(owner),
+      db.prepare(`SELECT avatar_key FROM contacts WHERE owner_sub = ? AND avatar_key IS NOT NULL`).bind(owner),
+    ])
+    const keys = [
+      ...(stored.results as { key: string }[]).map((row) => row.key),
+      ...(avatars.results as { avatar_key: string }[]).map((row) => row.avatar_key),
+    ]
+    for (let i = 0; i < keys.length; i += 100) await bucket.delete(keys.slice(i, i + 100))
+  }
   await db.batch(
     ['activities', 'tasks', 'files', 'deals', 'contacts', 'companies'].map((table) =>
       db.prepare(`DELETE FROM ${table} WHERE owner_sub = ?`).bind(owner),

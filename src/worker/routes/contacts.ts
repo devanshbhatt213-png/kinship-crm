@@ -144,6 +144,7 @@ contacts.delete('/:id', async (c) => {
   const owner = c.get('user').sub
   const contactId = c.req.param('id')
   const keys = await db.prepare(`SELECT key FROM files WHERE owner_sub = ? AND contact_id = ?`).bind(owner, contactId).all<{ key: string }>()
+  const avatar = await db.prepare(`SELECT avatar_key FROM contacts WHERE owner_sub = ? AND id = ?`).bind(owner, contactId).first<{ avatar_key: string | null }>()
   await db.batch([
     db.prepare(`DELETE FROM files WHERE owner_sub = ? AND contact_id = ?`).bind(owner, contactId),
     db.prepare(`DELETE FROM activities WHERE owner_sub = ? AND contact_id = ?`).bind(owner, contactId),
@@ -151,6 +152,7 @@ contacts.delete('/:id', async (c) => {
     db.prepare(`UPDATE deals SET contact_id = NULL WHERE owner_sub = ? AND contact_id = ?`).bind(owner, contactId),
     db.prepare(`DELETE FROM contacts WHERE owner_sub = ? AND id = ?`).bind(owner, contactId),
   ])
-  if (c.env.FILES && keys.results.length) await c.env.FILES.delete(keys.results.map((r) => r.key))
+  const objects = [...keys.results.map((r) => r.key), ...(avatar?.avatar_key ? [avatar.avatar_key] : [])]
+  if (c.env.FILES && objects.length) await c.env.FILES.delete(objects)
   return privateJson(c, { ok: true })
 })
