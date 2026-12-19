@@ -42,6 +42,7 @@ export const acceptableUse: LegalDocument = {
           'reverse engineer or decompile the Service, except where the law expressly allows it;',
           'resell, sublicense, rent, time-share or white-label the Service without our written permission;',
           'use the Service to build a competing product, model or dataset, or to train AI systems on its output;',
+          'use the AI agent to create unlawful, deceptive or harmful content, or attempt to make it ignore its safeguards or reach data outside your own workspace;',
           'store sensitive personal data such as government identifiers, financial account numbers, health records, biometric data, passwords or children\'s data, unless you have a lawful basis and suitable safeguards;',
           'enter another person\'s data without their knowledge where notice is required, or add contacts in bulk without a lawful source;',
           'use the Service in a way that could reasonably harm Kinship, its providers or other people.',

@@ -27,7 +27,7 @@ export const cookies: LegalDocument = {
       id: 'cookies-we-use',
       heading: 'What Kinship uses',
       body: [
-        '**Sign-in and session cookies (essential).** When you choose "Sign in with Freebuff", Freebuff and Kinship use cookies to start your session, keep you signed in, protect against request forgery and sign you out safely. Without these cookies, the workspace cannot work. They last for your session or as long as the sign-in flow needs.',
+        '**Sign-in cookies (essential).** When you choose "Continue with Google", Kinship sets a short-lived cookie named `kinship_oauth` to protect the sign-in flow, and a session cookie named `kinship_session` after sign-in to keep you signed in for up to 30 days. Both are HttpOnly and SameSite=Lax and are sent only to the Kinship site. Without them, the workspace cannot work. Google also sets its own cookies on its sign-in pages during the flow.',
         '**Cookie notice preference (local storage).** When you dismiss the cookie notice, your browser stores the key `kinship-cookie-notice-v1` in local storage so the notice does not appear on every page. This value stays in your browser until you clear site data. It is a simple preference, not a tracking identifier.',
         '**Security and routing cookies (essential).** Our hosting provider may set strictly necessary cookies or similar tokens to route requests, balance load and block malicious traffic. These help keep the Service available and secure.',
       ],
@@ -51,7 +51,7 @@ export const cookies: LegalDocument = {
       id: 'third-parties',
       heading: 'Third parties',
       body: [
-        'Freebuff provides sign-in and sets cookies as part of that flow. Cloudflare provides hosting and security. Their use of data is described in their own privacy and cookie policies. We do not control third-party cookies, so please review those policies.',
+        'Google provides Sign in with Google and sets cookies on its own sign-in pages as part of that flow. Cloudflare provides hosting and security. Their use of data is described in their own privacy and cookie policies. We do not control third-party cookies, so please review those policies.',
       ],
     },
     {

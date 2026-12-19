@@ -2,7 +2,9 @@
 
 Kinship is a calm, single-workspace CRM for freelancers, founders and small
 teams. Contacts, companies, deals, tasks, notes and file attachments live
-together, and every record is scoped to the signed-in account.
+together, and every record is scoped to the signed-in account. An optional AI
+agent can read your records and, when you ask, create tasks, add notes or move
+a deal stage.
 
 The repository contains two parts that share one codebase:
 
@@ -11,7 +13,8 @@ The repository contains two parts that share one codebase:
   documents (Privacy Policy, Terms of Service, Cookie Policy, Acceptable Use,
   Security Policy, Data Processing Addendum, Legal Notice & Disclaimers).
 - **Workspace** (`/app/*`): the signed-in CRM. It needs the Cloudflare Worker,
-  D1 database, R2 bucket and Sign in with Freebuff.
+  D1 database, R2 bucket, Google OAuth credentials and, for the AI agent, an
+  OpenAI API key.
 
 ## Routes
 
@@ -22,10 +25,10 @@ The repository contains two parts that share one codebase:
 | `/legal/privacy`, `/legal/terms`, `/legal/cookies`, `/legal/acceptable-use`, `/legal/security`, `/legal/dpa`, `/legal/legal-notice` | Individual legal documents | Yes |
 | `/app/*` | Signed-in CRM workspace | No — needs the Worker deployment |
 
-In the static GitHub Pages build, the `/app` routes are left out and the main
-call to action scrolls to the product tour instead. Direct legal links work
-through static folders generated for each legal route; other unknown paths use
-the `404.html` fallback.
+In the static GitHub Pages build, the `/app` routes are left out and calls to
+action link to the live workspace at `https://crm-97gqwj.freebuff.site/app`
+(see `src/app/lib/site.ts`). Direct legal links work through static folders
+generated for each legal route; other unknown paths use the `404.html` fallback.
 
 ## Run locally
 
@@ -33,12 +36,15 @@ the `404.html` fallback.
 bun install
 bun run dev          # full app with local D1 and R2 (Cloudflare Vite plugin)
 bun run typecheck    # TypeScript check
-bun test tests       # Worker/auth unit tests
+bun test tests       # Worker unit and flow tests (mocked Google + OpenAI)
 ```
 
-On localhost without a `FREEBUFF_CLIENT_ID`, the workspace signs you in as a
-local development user so everything works before auth is provisioned. A new
-workspace is seeded with sample data; Settings can restore or clear it.
+On localhost without Google credentials, the workspace signs you in as a local
+development user so everything works before auth is provisioned. A new
+workspace is seeded with sample data; Settings can restore or clear it. To test
+real Google sign-in locally, copy `.dev.vars.example` to `.dev.vars`, fill in
+your Google OAuth client and OpenAI key, and add the redirect URI
+`http://localhost:5173/auth/google/callback` to the Google client.
 
 If the Cloudflare Vite plugin cannot start on your machine, you can still work
 on the public site:
@@ -92,15 +98,33 @@ added.
 ### Full workspace on Cloudflare Workers
 
 1. Create a Freebuff site, then add D1 (`DB`) and R2 (`FILES`) storage.
-2. Enable Sign in with Freebuff and copy the development values into
-   `.dev.vars` (see `.dev.vars.example`).
-3. Run `bun run build`, then deploy `dist/crm` with the `DB` and `FILES`
-   bindings and the `FREEBUFF_CLIENT_ID`, `FREEBUFF_ISSUER` and `APP_ORIGIN`
-   variables.
+2. In Google Auth Platform, create an OAuth client (Web application) with the
+   redirect URI `https://<your-site-host>/auth/google/callback`. Use an External
+   audience and publish the app so any Google user can sign in.
+3. Add these secrets to the site: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
+   `OPENAI_API_KEY`. Optional: `OPENAI_MODEL` (default `gpt-6.3-astra`) and
+   `PUBLIC_ORIGIN` (overrides the request origin used for OAuth redirects).
+4. Run `bun run build`, then deploy `dist/crm` with the `DB` and `FILES`
+   bindings. The Worker serves the built public site and the `/app` workspace
+   from the same origin.
 
-If a binding is missing the app says so instead of failing: Settings shows what
-is connected, and file uploads stay hidden until R2 is attached. The Worker
-serves the built public site and the `/app` workspace from the same origin.
+If a binding or secret is missing the app says so instead of failing: Settings
+shows what is connected, the AI Agent page shows a notice until
+`OPENAI_API_KEY` is added, and file uploads stay hidden until R2 is attached.
+
+### How sign-in and onboarding work
+
+- `/auth/google/start` creates a one-time state and PKCE verifier in D1 and
+  redirects to Google.
+- `/auth/google/callback` exchanges the code, verifies the ID token signature
+  and claims (RS256 via Google's JWKS, issuer, audience, expiry, verified
+  email), creates or updates the user and sets an HttpOnly session cookie
+  (`kinship_session`, 30 days). Session tokens are stored hashed in D1.
+- New users have `onboarded = false`. The app sends them to `/app/onboarding`
+  and the Worker answers `409 onboarding_required` on every workspace route
+  until `PATCH /api/profile` is saved. First completion creates and seeds the
+  workspace.
+- `/auth/google/signout` deletes the session and clears the cookie.
 
 ## Where things are
 
@@ -109,11 +133,13 @@ serves the built public site and the `/app` workspace from the same origin.
 - `src/app/site/` holds the public chrome and effects: `HeroScene.tsx` (Three.js
   hero), `LiquidCursor.tsx` (WebGL metaball cursor trail), `ProductPreview.tsx`,
   `SiteHeader.tsx`, `SiteFooter.tsx` and `CookieNotice.tsx`.
-- `src/app/pages/` holds the React screens, including `Landing.tsx`, `Legal.tsx`
-  and the `/app` CRM pages.
+- `src/app/pages/` holds the React screens, including `Landing.tsx`, `Legal.tsx`,
+  `Onboarding.tsx`, `Agent.tsx` and the `/app` CRM pages.
 - `src/app/lib/site.ts` holds site URLs, the app entry link and `isStaticSite`.
 - `src/worker/` is the Hono API: `db.ts` owns the schema, `seed.ts` the sample
-  data, `auth.ts` the Freebuff integration and loopback development user.
+  data, `auth.ts` sessions and the loopback development user, `google.ts` the
+  Google OAuth flow, `agent.ts` the OpenAI tool-calling loop, `users.ts`
+  onboarding and workspace creation.
 - `src/shared/types.ts` is the contract between the client and Worker.
 - `src/styles.css` holds the design tokens and public-site styles. Rounded
   controls use `corner-shape: squircle`; true circles add the `round` class or
@@ -130,7 +156,10 @@ resides". The effective date is December 19, 2026.
 ## Security notes
 
 Every `/api/*` route requires a signed-in user and scopes queries by
-`owner_sub`. Mutations must be same-origin (`isSameOriginRequest`). Files are
-addressed by database row, never by R2 key, so one user cannot read another's.
-Personalised responses use `Cache-Control: private, no-store`. Do not open
-public issues for vulnerabilities; see [SECURITY.md](SECURITY.md).
+`owner_sub`; workspace routes also require a completed profile. Mutations must
+be same-origin (`sameOriginRequest`). OAuth state values are single-use and
+expire after 10 minutes. Files are addressed by database row, never by R2 key,
+so one user cannot read another's. AI tools are allow-listed and scoped to the
+signed-in owner; record content is treated as untrusted data. Personalised
+responses use `Cache-Control: private, no-store`. Do not open public issues for
+vulnerabilities; see [SECURITY.md](SECURITY.md).
