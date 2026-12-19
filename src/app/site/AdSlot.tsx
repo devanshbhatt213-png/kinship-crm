@@ -172,7 +172,15 @@ export function AdSlot({ className = '' }: { className?: string }) {
             <div>
               <p className="text-[14px] font-semibold">Kinship is free because of ads on this page.</p>
               <p className="mt-1 max-w-[580px] text-[13px] leading-relaxed text-[#4c4970]">
-                Allow Google ads on public pages to keep it that way. We ask for non-personalized ads, and ads never appear inside your private workspace. You can turn them off at any time.
+                Allow Google ads on public pages to keep it that way. We ask for non-personalized ads, and ads never appear inside your private workspace. You can turn them off at any time. Read the{' '}
+                <Link to="/legal/cookies" className="underline underline-offset-2 hover:text-[#12112a]">
+                  Cookie Policy
+                </Link>{' '}
+                and{' '}
+                <Link to="/legal/privacy" className="underline underline-offset-2 hover:text-[#12112a]">
+                  Privacy Policy
+                </Link>
+                .
               </p>
             </div>
           </div>

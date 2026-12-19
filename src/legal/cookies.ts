@@ -45,7 +45,7 @@ export const cookies: LegalDocument = {
       id: 'controls',
       heading: 'Your choices',
       body: [
-        'Essential cookies are needed for sign-in and security, so we do not ask for consent where the law does not require it. We show a notice instead. You can turn Google ads on or off at any time with the buttons in the ad area on public pages. Turning ads off removes the Google ad script from the page and saves your choice in local storage.',
+        'Essential cookies are needed for sign-in and security, so we do not ask for consent where the law does not require it. We show a notice instead. You can turn Google ads on or off at any time with the buttons in the ad area on public pages. Turning ads off removes the ad unit from the page, stops new ad requests and saves your choice in local storage.',
         'You can also block or delete cookies and local storage in your browser settings. If you block sign-in cookies, you will not be able to use the workspace. Clearing local storage brings back the cookie notice and resets your ad choice.',
         'For more information about cookies and your choices, visit your browser help pages or a regulator such as the UK Information Commissioner\'s Office or the US Federal Trade Commission.',
       ],
