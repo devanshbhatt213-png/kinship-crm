@@ -7,7 +7,7 @@ export const privacy: LegalDocument = {
   icon: 'privacy',
   summary: 'What we collect, why we collect it, who helps us run Kinship, and how to exercise your privacy rights.',
   plain:
-    'We collect only what Kinship needs to work: your Google sign-in details, the details you add during onboarding, the records you put in your workspace and, if you use the AI agent, your chat messages. We do not sell your data or show ads, and we do not use workspace content to train AI models. You can clear your workspace in Settings.',
+    'We collect only what Kinship needs to work: your Google sign-in details, the details you add during onboarding, the records you put in your workspace and, if you use the AI agent, your chat messages. We do not sell your data. Ads appear on public pages only, after you choose to allow them, and never in your workspace. We do not use workspace content to train AI models. You can clear your workspace in Settings.',
   sections: [
     {
       id: 'who-we-are',
@@ -27,6 +27,7 @@ export const privacy: LegalDocument = {
         '**Workspace content.** This is the information you add to Kinship: workspace name; contacts (such as names, email addresses, phone numbers, job titles, status and profile photos); companies; deals; tasks; notes, calls, emails and meetings you log; files or images you attach; and the messages you exchange with the AI agent.',
         '**AI agent processing.** When you send a message to the AI agent, we send that message, recent chat history, your onboarding details and the workspace records the agent looks up to OpenAI to generate a reply. Under OpenAI\'s API terms, this data is not used to train its models. The agent only looks up records in your own workspace.',
         '**Technical data.** Our hosting provider processes standard request data such as IP address, browser and device type, requested URL, timestamps and security events. Kinship sets session cookies to keep you signed in. See the [Cookie Policy](/legal/cookies).',
+        '**Advertising data on public pages (opt-in).** If you visit a public page and choose "Allow ads", Google AdSense may load and may store or read cookies and device identifiers in your browser to show ads, limit how often you see them, detect invalid traffic and report aggregated performance. We request non-personalized ads and never send your workspace data to Google. If you do not allow ads, the ad script does not load. See the [Cookie Policy](/legal/cookies).',
         '**Messages you send us.** If you contact us through GitHub, we receive the information you include, such as your GitHub username and message. Public issues are visible to everyone, so do not put personal or confidential information in one.',
         'Do not add sensitive personal data to Kinship. This includes government identifiers, financial account numbers, health records, biometric data, precise location, passwords or data about children. The Service is not designed for that information.',
       ],
@@ -41,10 +42,11 @@ export const privacy: LegalDocument = {
           'answer your AI agent requests and carry out the actions you ask it to take;',
           'keep your workspace separate from other accounts and prevent fraud, abuse and security incidents;',
           'respond to your questions, reports and legal requests;',
+          'show Google ads on public pages when you allow them, measure aggregated ad performance and prevent invalid ad traffic;',
           'comply with applicable law and enforce our [Terms of Service](/legal/terms);',
           'understand and fix technical problems using aggregated, non-identifying service health information.',
         ],
-        'We do not sell personal data. We do not use workspace content for advertising or behavioural profiling, and we do not use it to train artificial intelligence models. Our AI provider processes agent requests only to generate replies and, under its API terms, does not use that data to train its models. We do not make decisions about you with legal or similarly significant effects based solely on automated processing.',
+        'We do not sell personal data. We do not use workspace content for advertising or behavioural profiling, and we do not use it to train artificial intelligence models. Ads from Google AdSense appear on public pages only, only after you allow them, and we request non-personalized ads. Workspace data is never sent to advertising networks. Our AI provider processes agent requests only to generate replies and, under its API terms, does not use that data to train its models. We do not make decisions about you with legal or similarly significant effects based solely on automated processing.',
       ],
     },
     {
@@ -56,7 +58,7 @@ export const privacy: LegalDocument = {
           '**Contract:** processing needed to provide the Service you ask for, such as keeping your workspace and files available.',
           '**Legitimate interests:** securing the Service, preventing abuse, keeping it reliable, and answering your messages. We balance these interests against your rights.',
           '**Legal obligation:** keeping or sharing data when the law requires it.',
-          '**Consent:** where we ask for it. You can withdraw consent at any time without affecting earlier processing.',
+          '**Consent:** where we ask for it, for example for Google ads on public pages. You can withdraw consent at any time without affecting earlier processing.',
         ],
       ],
     },
@@ -67,6 +69,7 @@ export const privacy: LegalDocument = {
         'We share personal data only with providers that help us run Kinship, and only as needed:',
         [
           '**Google** provides Sign in with Google. It handles your account identity and sign-in, and receives standard sign-in data when you choose to continue with Google.',
+          '**Google AdSense** shows ads on public pages when you allow them. It runs in your browser on those pages only, receives ad requests and may set or read cookies as described in our [Cookie Policy](/legal/cookies). It never receives workspace data.',
           '**OpenAI** provides the AI agent. It processes your prompts, relevant chat history and the workspace records the agent looks up in order to generate replies. OpenAI does not use API data to train its models.',
           '**Cloudflare** hosts the Service and provides the database (D1), file storage (R2) and network security.',
           '**Freebuff Sites** hosts the Worker deployment and its environment secrets.',
@@ -74,7 +77,7 @@ export const privacy: LegalDocument = {
           '**Authorities or advisers** when required by law, or to establish, exercise or defend legal claims.',
         ],
         'We may also share data if we reorganise or transfer the project, provided the recipient remains bound by this policy. Our current infrastructure providers act as our processors or subprocessors. See our [Data Processing Addendum](/legal/dpa) for more detail.',
-        'We do not share personal data with advertising networks, data brokers or social media trackers.',
+        'We do not share workspace data with advertising networks, data brokers or social media trackers. Advertising cookies on public pages are set by Google in your browser only after you opt in, and we request non-personalized ads.',
       ],
     },
     {
@@ -98,7 +101,7 @@ export const privacy: LegalDocument = {
       id: 'transfers',
       heading: 'International data transfers',
       body: [
-        'Google, OpenAI, Cloudflare, Freebuff Sites and GitHub operate globally, so personal data may be processed in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission Standard Contractual Clauses or the UK International Data Transfer Addendum, together with our providers’ safeguards.',
+        'Google (including AdSense), OpenAI, Cloudflare, Freebuff Sites and GitHub operate globally, so personal data may be processed in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission Standard Contractual Clauses or the UK International Data Transfer Addendum, together with our providers’ safeguards.',
       ],
     },
     {
@@ -115,7 +118,8 @@ export const privacy: LegalDocument = {
           'withdraw consent, where processing relies on consent;',
           'complain to your local data protection authority.',
         ],
-        'If you are a California resident, you also have the right to know what categories of personal information we collect and why, to request deletion or correction, to opt out of the sale or sharing of personal information, and to limit the use of sensitive personal information. We do not sell personal information, do not share it for cross-context behavioural advertising, and do not knowingly collect sensitive personal information for inferring characteristics. We will not discriminate against you for exercising your rights.',
+        'You can turn ads off at any time with the Turn off ads button in the ad area on public pages. Turning ads off stops the Google ad script from loading and saves your choice in your browser.',
+        'If you are a California resident, you also have the right to know what categories of personal information we collect and why, to request deletion or correction, to opt out of the sale or sharing of personal information, and to limit the use of sensitive personal information. We do not sell personal information. We do not share it for cross-context behavioural advertising unless you allow ads on public pages, and those ads are requested as non-personalized; you can turn ads off at any time. We do not knowingly collect sensitive personal information for inferring characteristics. We will not discriminate against you for exercising your rights.',
         'To use your rights, contact us through the [issue tracker](https://github.com/devanshbhatt213-png/kinship-crm/issues) and ask for a private channel. Do not post personal or account information publicly. You may use an authorised agent where the law allows it. If we refuse a request, you can ask us to reconsider and may have the right to appeal or complain to a regulator.',
         'If you are a contact in someone else’s Kinship workspace, please contact that workspace owner first. We will help them respond as described in our [Data Processing Addendum](/legal/dpa).',
       ],

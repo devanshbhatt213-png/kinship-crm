@@ -40,8 +40,8 @@ agent.get('/messages', async (c) => {
   const result = await db
     .prepare(
       `SELECT * FROM (
-         SELECT rowid AS seq, * FROM agent_messages WHERE owner_sub = ? ORDER BY created_at DESC, rowid DESC LIMIT 100
-       ) ORDER BY created_at ASC, seq ASC`,
+         SELECT rowid AS seq, * FROM agent_messages WHERE owner_sub = ? ORDER BY rowid DESC LIMIT 100
+       ) ORDER BY seq ASC`,
     )
     .bind(c.get('user').sub)
     .all()
@@ -92,8 +92,8 @@ agent.post('/messages', async (c) => {
   const historyRows = await db
     .prepare(
       `SELECT * FROM (
-         SELECT role, content, created_at, rowid AS rid FROM agent_messages WHERE owner_sub = ? ORDER BY created_at DESC, rowid DESC LIMIT ?
-       ) ORDER BY created_at ASC, rid ASC`,
+         SELECT role, content, created_at, rowid AS rid FROM agent_messages WHERE owner_sub = ? ORDER BY rowid DESC LIMIT ?
+       ) ORDER BY rid ASC`,
     )
     .bind(owner, MAX_HISTORY)
     .all()
