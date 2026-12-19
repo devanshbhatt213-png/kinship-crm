@@ -61,16 +61,16 @@ function Hero() {
             <span className="block italic text-[#cbc7ff]">in one quiet place.</span>
           </h1>
           <p className="mt-6 max-w-[470px] text-[15.5px] leading-[1.72] text-[#f6f4fa]/70 sm:text-[17px]">
-            Contacts, companies, deals, notes, tasks and files live in one calm workspace. Kinship keeps the whole story close, so your next conversation feels like a continuation, not a cold start.
+            Contacts, companies, deals, notes, tasks and files live in one calm workspace, with an AI assistant that can read your pipeline and do the busywork. Kinship keeps the whole story close, so your next conversation feels like a continuation, not a cold start.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              to={APP_ENTRY}
+            <a
+              href={APP_ENTRY}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-[#f6f4fa] px-6 text-[14px] font-semibold text-[#12112a] shadow-[0_14px_34px_-16px_rgba(246,244,250,0.5)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white"
             >
               {APP_ENTRY_LABEL}
               <ArrowUpRight className="size-4" />
-            </Link>
+            </a>
             <Link
               to={isStaticSite ? '/#why' : '/#product'}
               className="inline-flex h-12 items-center gap-2 rounded-full border border-white/18 bg-white/[0.04] px-6 text-[14px] font-medium text-[#f6f4fa] backdrop-blur-sm transition-colors hover:bg-white/10"
@@ -79,7 +79,7 @@ function Hero() {
             </Link>
           </div>
           <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-[#f6f4fa]/52">
-            {['Sign in with Freebuff', 'No card required', 'Private by default'].map((item) => (
+            {['Sign in with Google', 'AI agent included', 'Private by default'].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span aria-hidden className="size-1 rounded-full bg-[#9ad9ff]/80" />
                 {item}
@@ -367,7 +367,7 @@ function SecuritySection() {
     {
       icon: Cookie,
       title: 'Nothing extra in the background',
-      copy: 'No analytics scripts, no ad pixels, no data selling and no AI training on your workspace.',
+      copy: 'No analytics scripts, no ad pixels, no data selling and no AI training on your workspace. The AI agent only sends OpenAI the records it needs to answer you.',
     },
     {
       icon: FileText,
@@ -433,7 +433,7 @@ function SecuritySection() {
               )
             })}
             <p className="mt-7 border-t border-white/10 pt-5 text-[12px] leading-relaxed text-[#f6f4fa]/40">
-              Runs on Cloudflare Workers, D1 and R2, with sign-in through Freebuff. The public website is static and holds no workspace data.
+              Runs on Cloudflare Workers, D1 and R2, with sign-in through Google and an AI agent powered by OpenAI. The public website is static and holds no workspace data.
             </p>
           </div>
         </div>
@@ -451,13 +451,17 @@ function FaqSection() {
     },
     {
       q: 'How do I sign in?',
-      a: 'Kinship uses Sign in with Freebuff. There is no separate password to create or remember. A new workspace starts with sample data so you can look around before adding your own records.',
+      a: 'Kinship uses Sign in with Google. There is no separate password to create or remember. New accounts add a few details about their work before the workspace opens, and each new workspace starts with sample data so you can look around before adding your own records.',
+    },
+    {
+      q: 'Is there an AI agent?',
+      a: 'Yes. The AI Agent page uses OpenAI models to answer questions about your workspace and, when you ask, create tasks, add notes or move a deal stage. It only reads your own records, only changes data when you ask, and keeps the chat in your workspace. AI replies can be wrong, so check important details. Clear the chat any time with New chat.',
     },
     {
       q: 'Who can see my data?',
       a: (
         <>
-          Only you, through your signed-in account. Every record is tied to your account identifier and scoped to it on the server. We do not sell data, show ads or use workspace content to train AI models. The{' '}
+          Only you, through your signed-in account. Every record is tied to your account identifier and scoped to it on the server. When you use the AI agent, the records it looks up are sent to OpenAI to write the reply, and OpenAI does not train its models on API data. We do not sell data or show ads. The{' '}
           <Link to="/legal/privacy" className="faq-link">
             Privacy Policy
           </Link>{' '}
@@ -469,7 +473,7 @@ function FaqSection() {
       q: 'Can I delete my data?',
       a: (
         <>
-          Yes. In Settings you can restore the sample data or clear the workspace. Clearing deletes every company, contact, deal, task, note and file in the workspace. For deletion of account-related data, contact us through the{' '}
+          Yes. In Settings you can restore the sample data or clear the workspace. Clearing deletes every company, contact, deal, task, note, file and AI chat message in the workspace. You can also clear only the AI chat with New chat. For deletion of account-related data, contact us through the{' '}
           <Link to="/legal/privacy" className="faq-link">
             privacy section
           </Link>
@@ -499,7 +503,7 @@ function FaqSection() {
     },
     {
       q: 'Where is my data stored?',
-      a: 'Workspace records are stored in Cloudflare D1, and attached files are stored in Cloudflare R2. The public landing page and legal center are static files hosted on GitHub Pages and contain no workspace data.',
+      a: 'Workspace records are stored in Cloudflare D1, and attached files are stored in Cloudflare R2. Sign-in is handled by Google. When you use the AI agent, requests and the records it looks up are processed by OpenAI. The public landing page and legal center are static files hosted on GitHub Pages and contain no workspace data.',
     },
   ]
 
@@ -578,13 +582,13 @@ function FinalCta() {
           Open Kinship, pick up the thread and spend your attention on the person in front of you.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to={APP_ENTRY}
+          <a
+            href={APP_ENTRY}
             className="inline-flex h-12 items-center gap-2 rounded-full bg-[#f6f4fa] px-6 text-[14px] font-semibold text-[#12112a] shadow-[0_18px_40px_-18px_rgba(12,10,50,0.65)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-white"
           >
             {APP_ENTRY_LABEL}
             <ArrowUpRight className="size-4" />
-          </Link>
+          </a>
           <Link
             to="/legal/privacy"
             className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[14px] font-medium text-[#f6f4fa] transition-colors hover:bg-white/10"
@@ -593,7 +597,7 @@ function FinalCta() {
           </Link>
         </div>
         <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12.5px] text-[#f6f4fa]/55">
-          <span>Sign in with Freebuff</span>
+          <span>Sign in with Google</span>
           <span aria-hidden className="size-1 rounded-full bg-white/30" />
           <span>No card required</span>
         </p>
