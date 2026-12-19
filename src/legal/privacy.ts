@@ -15,7 +15,7 @@ export const privacy: LegalDocument = {
       body: [
         'Kinship is a quiet CRM made of a public website and a signed-in workspace (the "Service"). The Service is operated by the owner of the [devanshbhatt213-png](https://github.com/devanshbhatt213-png) GitHub account ("Kinship", "we", "us" or "our"). This policy explains how we handle personal data when you visit the website, sign in or use the workspace.',
         'If you use Kinship to manage contacts for a business or another organisation, you may be the "controller" of that contact data and we act as your "processor". Our [Data Processing Addendum](/legal/dpa) covers that role. If you use Kinship for yourself, we handle your workspace data as described here.',
-        'This policy does not cover third-party websites or services, including Google, OpenAI, Cloudflare, Freebuff Sites and GitHub. They have their own privacy policies.',
+        'This policy does not cover third-party websites or services, including Google, Groq, Cloudflare, Freebuff Sites and GitHub. They have their own privacy policies.',
       ],
     },
     {
@@ -25,7 +25,7 @@ export const privacy: LegalDocument = {
         '**Account data.** Sign in with Google shares your name, email address, profile photo (if your Google account has one), account identifier and whether your email is verified. We do not receive or store your Google password.',
         '**Onboarding details.** After your first sign-in you tell us your full name, company or organisation, role, team size and, optionally, a short goal. You can change these in Settings at any time.',
         '**Workspace content.** This is the information you add to Kinship: workspace name; contacts (such as names, email addresses, phone numbers, job titles, status and profile photos); companies; deals; tasks; notes, calls, emails and meetings you log; files or images you attach; and the messages you exchange with the AI agent.',
-        '**AI agent processing.** When you send a message to the AI agent, we send that message, recent chat history, your onboarding details and the workspace records the agent looks up to OpenAI to generate a reply. Under OpenAI\'s API terms, this data is not used to train its models. The agent only looks up records in your own workspace.',
+        '**AI agent processing.** When you send a message to the AI agent, we send that message, recent chat history, your onboarding details and the workspace records the agent looks up to Groq to generate a reply. Under Groq\'s services agreement, Groq does not use inputs or outputs to train or fine-tune its models, and Zero Data Retention is enabled for inference requests, so Groq does not store those inputs or outputs. The agent only looks up records in your own workspace.',
         '**Technical data.** Our hosting provider processes standard request data such as IP address, browser and device type, requested URL, timestamps and security events. Kinship sets session cookies to keep you signed in. See the [Cookie Policy](/legal/cookies).',
         '**Advertising data on public pages (opt-in).** If you visit a public page and choose "Allow ads", Google AdSense may load and may store or read cookies and device identifiers in your browser to show ads, limit how often you see them, detect invalid traffic and report aggregated performance. We request non-personalized ads and never send your workspace data to Google. If you do not allow ads, the ad script does not load. See the [Cookie Policy](/legal/cookies).',
         '**Messages you send us.** If you contact us through GitHub, we receive the information you include, such as your GitHub username and message. Public issues are visible to everyone, so do not put personal or confidential information in one.',
@@ -46,7 +46,7 @@ export const privacy: LegalDocument = {
           'comply with applicable law and enforce our [Terms of Service](/legal/terms);',
           'understand and fix technical problems using aggregated, non-identifying service health information.',
         ],
-        'We do not sell personal data. We do not use workspace content for advertising or behavioural profiling, and we do not use it to train artificial intelligence models. Ads from Google AdSense appear on public pages only, only after you allow them, and we request non-personalized ads. Workspace data is never sent to advertising networks. Our AI provider processes agent requests only to generate replies and, under its API terms, does not use that data to train its models. We do not make decisions about you with legal or similarly significant effects based solely on automated processing.',
+        'We do not sell personal data. We do not use workspace content for advertising or behavioural profiling, and we do not use it to train artificial intelligence models. Ads from Google AdSense appear on public pages only, only after you allow them, and we request non-personalized ads. Workspace data is never sent to advertising networks. Our AI provider processes agent requests only to generate replies and, under its services agreement, does not use that data to train or fine-tune its models. We do not make decisions about you with legal or similarly significant effects based solely on automated processing.',
       ],
     },
     {
@@ -70,7 +70,7 @@ export const privacy: LegalDocument = {
         [
           '**Google** provides Sign in with Google. It handles your account identity and sign-in, and receives standard sign-in data when you choose to continue with Google.',
           '**Google AdSense** shows ads on public pages when you allow them. It runs in your browser on those pages only, receives ad requests and may set or read cookies as described in our [Cookie Policy](/legal/cookies). It never receives workspace data.',
-          '**OpenAI** provides the AI agent. It processes your prompts, relevant chat history and the workspace records the agent looks up in order to generate replies. OpenAI does not use API data to train its models.',
+          '**Groq** hosts the AI models for the AI agent. It processes your prompts, relevant chat history and the workspace records the agent looks up in order to generate replies. Under Groq\'s services agreement, Groq does not use inputs or outputs to train or fine-tune its models, and Zero Data Retention is enabled for inference requests.',
           '**Cloudflare** hosts the Service and provides the database (D1), file storage (R2) and network security.',
           '**Freebuff Sites** hosts the Worker deployment and its environment secrets.',
           '**GitHub** hosts the public source code, public website files and issue tracker. Workspace data is not stored in the GitHub repository.',
@@ -101,7 +101,7 @@ export const privacy: LegalDocument = {
       id: 'transfers',
       heading: 'International data transfers',
       body: [
-        'Google (including AdSense), OpenAI, Cloudflare, Freebuff Sites and GitHub operate globally, so personal data may be processed in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission Standard Contractual Clauses or the UK International Data Transfer Addendum, together with our providers’ safeguards.',
+        'Google (including AdSense), Groq, Cloudflare, Freebuff Sites and GitHub operate globally, so personal data may be processed in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission Standard Contractual Clauses or the UK International Data Transfer Addendum, together with our providers’ safeguards.',
       ],
     },
     {
