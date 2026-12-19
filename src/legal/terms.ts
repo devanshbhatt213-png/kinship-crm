@@ -48,7 +48,7 @@ export const terms: LegalDocument = {
       body: [
         'You keep ownership of the content you put in the workspace, including contacts, companies, deals, notes, tasks and files ("Your Content"). You give us a limited, worldwide, non-exclusive, royalty-free licence to host, store, copy, process, transmit and display Your Content only as needed to provide, secure and support the Service. This licence ends when Your Content is deleted, except for backup copies that expire on their normal cycle and content we must keep by law.',
         'You are responsible for Your Content. You confirm that you have the rights and lawful basis needed to add it, including any personal data about your contacts. If you are a business using Kinship for customer data, you are the controller of that data and must give any notices and obtain any consents the law requires. Do not add sensitive personal data, such as government identifiers, financial account numbers, health records, biometric data, passwords or children\'s data, unless you have a lawful basis and appropriate safeguards. Kinship is not designed for that information.',
-        'We do not use Your Content for advertising or to train AI models. When you use the AI agent, we send your message, recent chat history and the records the agent looks up to OpenAI to generate a reply; under OpenAI\'s API terms, that data is not used to train its models. The agent acts only on your workspace and only makes changes you ask for. We do not review Your Content except when needed to investigate a reported violation, keep the Service secure, or comply with law.',
+        'We do not use Your Content for advertising or to train AI models. When you use the AI agent, we send your message, recent chat history and the records the agent looks up to Groq to generate a reply; under Groq\'s services agreement, that data is not used to train or fine-tune its models. The agent acts only on your workspace and only makes changes you ask for. We do not review Your Content except when needed to investigate a reported violation, keep the Service secure, or comply with law.',
         'Keep independent copies of anything important. The Service is not a backup service.',
       ],
     },
@@ -63,7 +63,7 @@ export const terms: LegalDocument = {
       id: 'third-parties',
       heading: 'Third-party services',
       body: [
-        'The Service relies on third-party services, including Google for sign-in and for optional AdSense ads on public pages, OpenAI for AI agent replies, Cloudflare for hosting, database and file storage, and Freebuff Sites for hosting the Worker deployment. Your use of those services may be subject to their own terms and privacy policies. We are not responsible for third-party services, and links to them do not mean we endorse them.',
+        'The Service relies on third-party services, including Google for sign-in and for optional AdSense ads on public pages, Groq for AI agent replies, Cloudflare for hosting, database and file storage, and Freebuff Sites for hosting the Worker deployment. Your use of those services may be subject to their own terms and privacy policies. We are not responsible for third-party services, and links to them do not mean we endorse them.',
       ],
     },
     {
