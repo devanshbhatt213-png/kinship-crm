@@ -4,7 +4,8 @@ Kinship is a calm, single-workspace CRM for freelancers, founders and small
 teams. Contacts, companies, deals, tasks, notes and file attachments live
 together, and every record is scoped to the signed-in account. An optional AI
 agent can read your records and, when you ask, create tasks, add notes or move
-a deal stage.
+a deal stage. Kinship is free to use; optional Google ads on the public pages
+(never in the workspace) keep it that way.
 
 The repository contains two parts that share one codebase:
 
@@ -65,7 +66,50 @@ bun run build:pages  # static public site only: dist-pages/ (landing + legal)
 `404.html`, `.nojekyll`, static folders for the legal routes and per-route
 canonical and Open Graph URLs into `dist-pages/`. Set `BASE_PATH=/kinship-crm/`
 only if you remove the custom domain in **Settings → Pages** and serve the site
-from the old GitHub project URL instead.
+from the old GitHub project URL instead. Set `VITE_ADSENSE_CLIENT` and
+`VITE_ADSENSE_SLOT` to build with the ad slot (see [Ads on public pages](#ads-on-public-pages)).
+
+## Ads on public pages
+
+Kinship stays free with Google AdSense on the public landing page only. The
+signed-in workspace never loads an ad script or renders ads. The ad area sits
+between the "Why it feels different" section and the privacy section.
+
+- **Opt-in.** No ad script, tag or cookie loads until the visitor clicks
+  **Allow ads**. The choice is stored in local storage under
+  `kinship-ads-consent-v1`; **Turn off ads** removes the script again. The
+  choice is saved per browser, not per account.
+- **Non-personalized requests.** Before pushing, the page sets
+  `adsbygoogle.requestNonPersonalizedAds = 1`. Workspace data is never sent to
+  Google.
+- **Build-time settings.** Without both values the ad slot renders nothing and
+  no ad script loads:
+
+  | Variable | Example | Where |
+  | --- | --- | --- |
+  | `VITE_ADSENSE_CLIENT` | `ca-pub-1234567890123456` | build env / GitHub Actions variable |
+  | `VITE_ADSENSE_SLOT` | `1234567890` | build env / GitHub Actions variable |
+
+- **Generated files.** When `VITE_ADSENSE_CLIENT` is valid, the build adds
+  `<meta name="google-adsense-account" content="ca-pub-…">` to `index.html`,
+  writes `ads.txt` (`google.com, pub-<16 digits>, DIRECT, f08c47fec0942fa0`) to
+  `dist/client/` and `dist-pages/`, and shows the ad slot on the landing page.
+- **GitHub Actions.** Add `VITE_ADSENSE_CLIENT` and `VITE_ADSENSE_SLOT` as
+  repository variables (Settings → Secrets and variables → Actions →
+  Variables) so the Pages workflow passes them to `bun run build:pages`.
+
+To turn ads on:
+
+1. Apply to Google AdSense and add both sites (`crm-97gqwj.freebuff.site` and
+   `kinshipcrm.devs.li`) in Sites.
+2. After approval, copy the publisher ID (`ca-pub-…`) and create a display ad
+   unit for the slot ID.
+3. Set the two variables above, then rebuild and redeploy the Worker site and
+   the Pages site.
+4. For visitors in the EEA, UK and Switzerland, Google requires a
+   Google-certified consent management platform (CMP) before serving ads. Add
+   one before enabling AdSense for those regions, or limit ad serving to other
+   regions until then.
 
 ## Deploy
 
@@ -132,7 +176,11 @@ shows what is connected, the AI Agent page shows a notice until
   is the registry used by the legal pages and footer.
 - `src/app/site/` holds the public chrome and effects: `HeroScene.tsx` (Three.js
   hero), `LiquidCursor.tsx` (WebGL metaball cursor trail), `ProductPreview.tsx`,
-  `SiteHeader.tsx`, `SiteFooter.tsx` and `CookieNotice.tsx`.
+  `SiteHeader.tsx`, `SiteFooter.tsx`, `CookieNotice.tsx` and `AdSlot.tsx` (the
+  opt-in ad area on the landing page).
+- `src/shared/ads.ts` and `src/app/lib/ads.ts` hold the AdSense id checks and
+  build-time settings shared by the page, the Vite config and the post-build
+  scripts. `tests/ads.test.ts` covers the id checks and the `ads.txt` line.
 - `src/app/pages/` holds the React screens, including `Landing.tsx`, `Legal.tsx`,
   `Onboarding.tsx`, `Agent.tsx` and the `/app` CRM pages.
 - `src/app/lib/site.ts` holds site URLs, the app entry link and `isStaticSite`.
