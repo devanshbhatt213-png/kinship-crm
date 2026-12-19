@@ -42,7 +42,7 @@ export const legalNotice: LegalDocument = {
       id: 'links',
       heading: 'External links',
       body: [
-        'The website may link to third-party sites or services such as GitHub, Google, OpenAI, Cloudflare or Freebuff. We do not control those sites and are not responsible for their content, security or privacy practices. A link does not mean we endorse the site or its operator.',
+        'The website may link to third-party sites or services such as GitHub, Google, Groq, Cloudflare or Freebuff. We do not control those sites and are not responsible for their content, security or privacy practices. A link does not mean we endorse the site or its operator.',
       ],
     },
     {
