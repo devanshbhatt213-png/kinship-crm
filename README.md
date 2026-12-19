@@ -1,2 +1,114 @@
-# kinship-crm
-Kinship — a quiet CRM with a 3D landing page and legal center
+# Kinship — The quiet CRM
+
+Kinship is a calm, single-workspace CRM for freelancers, founders and small
+teams. Contacts, companies, deals, tasks, notes and file attachments live
+together, and every record is scoped to the signed-in account.
+
+The repository contains two parts that share one codebase:
+
+- **Public site** (`/`, `/legal`, `/legal/:slug`): a static landing page with a
+  Three.js hero and a WebGL liquid cursor, plus a legal center with seven
+  documents (Privacy Policy, Terms of Service, Cookie Policy, Acceptable Use,
+  Security Policy, Data Processing Addendum, Legal Notice & Disclaimers).
+- **Workspace** (`/app/*`): the signed-in CRM. It needs the Cloudflare Worker,
+  D1 database, R2 bucket and Sign in with Freebuff.
+
+## Routes
+
+| Route | What it is | GitHub Pages |
+| --- | --- | --- |
+| `/` | Landing page, product tour, FAQ, privacy and security overview | Yes |
+| `/legal` | Legal center | Yes |
+| `/legal/privacy`, `/legal/terms`, `/legal/cookies`, `/legal/acceptable-use`, `/legal/security`, `/legal/dpa`, `/legal/legal-notice` | Individual legal documents | Yes |
+| `/app/*` | Signed-in CRM workspace | No — needs the Worker deployment |
+
+In the static GitHub Pages build, the `/app` routes are left out and the main
+call to action scrolls to the product tour instead. Direct legal links work
+through the generated `404.html` fallback.
+
+## Run locally
+
+```sh
+bun install
+bun run dev          # full app with local D1 and R2 (Cloudflare Vite plugin)
+bun run typecheck    # TypeScript check
+bun test tests       # Worker/auth unit tests
+```
+
+On localhost without a `FREEBUFF_CLIENT_ID`, the workspace signs you in as a
+local development user so everything works before auth is provisioned. A new
+workspace is seeded with sample data; Settings can restore or clear it.
+
+If the Cloudflare Vite plugin cannot start on your machine, you can still work
+on the public site:
+
+```sh
+bun x vite --mode pages --host 127.0.0.1 --port 5173
+# open http://127.0.0.1:5173/kinship-crm/
+```
+
+## Build
+
+```sh
+bun run build        # full app: dist/client (assets) + dist/crm/index.js (Worker)
+bun run build:pages  # static public site only: dist-pages/ (landing + legal)
+```
+
+`build:pages` sets the base path to `/kinship-crm/` and writes `404.html` and
+`.nojekyll` into `dist-pages/`. Set `BASE_PATH` if the repository is renamed.
+
+## Deploy
+
+### Public site on GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` builds `dist-pages` on every push
+to `main` and deploys it with GitHub Pages Actions. In the repository settings,
+set **Pages → Build and deployment → Source** to **GitHub Actions** once.
+
+The published site is `https://<owner>.github.io/kinship-crm/`.
+
+### Full workspace on Cloudflare Workers
+
+1. Create a Freebuff site, then add D1 (`DB`) and R2 (`FILES`) storage.
+2. Enable Sign in with Freebuff and copy the development values into
+   `.dev.vars` (see `.dev.vars.example`).
+3. Run `bun run build`, then deploy `dist/crm` with the `DB` and `FILES`
+   bindings and the `FREEBUFF_CLIENT_ID`, `FREEBUFF_ISSUER` and `APP_ORIGIN`
+   variables.
+
+If a binding is missing the app says so instead of failing: Settings shows what
+is connected, and file uploads stay hidden until R2 is attached. The Worker
+serves the built public site and the `/app` workspace from the same origin.
+
+## Where things are
+
+- `src/legal/` holds the structured legal documents; `src/legal/documents.ts`
+  is the registry used by the legal pages and footer.
+- `src/app/site/` holds the public chrome and effects: `HeroScene.tsx` (Three.js
+  hero), `LiquidCursor.tsx` (WebGL metaball cursor trail), `ProductPreview.tsx`,
+  `SiteHeader.tsx`, `SiteFooter.tsx` and `CookieNotice.tsx`.
+- `src/app/pages/` holds the React screens, including `Landing.tsx`, `Legal.tsx`
+  and the `/app` CRM pages.
+- `src/app/lib/site.ts` holds site URLs, the app entry link and `isStaticSite`.
+- `src/worker/` is the Hono API: `db.ts` owns the schema, `seed.ts` the sample
+  data, `auth.ts` the Freebuff integration and loopback development user.
+- `src/shared/types.ts` is the contract between the client and Worker.
+- `src/styles.css` holds the design tokens and public-site styles. Rounded
+  controls use `corner-shape: squircle`; true circles add the `round` class or
+  `corner-shape: round`.
+
+## Legal documents
+
+The legal center is a practical baseline, not legal advice. Before relying on
+it, have a qualified lawyer in your jurisdiction review every document, and
+fill in the operator's legal name, address and governing-law jurisdiction where
+the documents say "operator of Kinship" or "country in which the operator
+resides". The effective date is December 19, 2026.
+
+## Security notes
+
+Every `/api/*` route requires a signed-in user and scopes queries by
+`owner_sub`. Mutations must be same-origin (`isSameOriginRequest`). Files are
+addressed by database row, never by R2 key, so one user cannot read another's.
+Personalised responses use `Cache-Control: private, no-store`. Do not open
+public issues for vulnerabilities; see [SECURITY.md](SECURITY.md).
