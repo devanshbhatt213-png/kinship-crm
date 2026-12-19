@@ -29,7 +29,7 @@ export const security: LegalDocument = {
           '**Private API responses.** Signed-in responses are marked private and not stored by shared caches.',
           '**Protected files.** Uploaded files live in private object storage. Kinship serves a file only after looking up its database record and checking that it belongs to the signed-in account.',
           '**Server-side credentials.** Deployment credentials, storage bindings and API keys are held in the hosting platform, not in client code or the public repository.',
-          '**Scoped AI agent.** The AI agent only reads and changes records owned by the signed-in account. It has a fixed set of tools, makes changes only when you ask, rate-limits messages and treats stored record content as untrusted data to reduce prompt-injection risk. When you use it, your request and the records it looks up are sent to OpenAI through a server-side API key.',
+          '**Scoped AI agent.** The AI agent only reads and changes records owned by the signed-in account. It has a fixed set of tools, makes changes only when you ask, rate-limits messages and treats stored record content as untrusted data to reduce prompt-injection risk. When you use it, your request and the records it looks up are sent to Groq through a server-side API key.',
           '**Cloudflare infrastructure.** The signed-in Service runs on Cloudflare Workers with D1 database and R2 file storage, using the provider\'s network and access controls.',
           '**Static public pages.** The landing page and legal center are static files. They do not contain workspace data. Google ads can appear on the landing page only, and only after a visitor opts in.',
         ],
@@ -39,7 +39,7 @@ export const security: LegalDocument = {
       id: 'hosting',
       heading: 'Where data is hosted',
       body: [
-        'Workspace data is stored with Cloudflare in the regions Cloudflare selects for the configured D1 database and R2 bucket. Sign-in is handled by Google, and AI agent requests are processed by OpenAI when you use the agent. The Worker runs on Freebuff Sites. The public website source code, landing page and legal pages are hosted on GitHub; Google AdSense runs on the landing page only after a visitor opts in and never receives workspace data. See our [Privacy Policy](/legal/privacy) and [Data Processing Addendum](/legal/dpa) for more about providers and transfers.',
+        'Workspace data is stored with Cloudflare in the regions Cloudflare selects for the configured D1 database and R2 bucket. Sign-in is handled by Google, and AI agent requests are processed by Groq when you use the agent. The Worker runs on Freebuff Sites. The public website source code, landing page and legal pages are hosted on GitHub; Google AdSense runs on the landing page only after a visitor opts in and never receives workspace data. See our [Privacy Policy](/legal/privacy) and [Data Processing Addendum](/legal/dpa) for more about providers and transfers.',
       ],
     },
     {
@@ -75,7 +75,7 @@ export const security: LegalDocument = {
           'do not use social engineering, phishing or physical attacks;',
           'give us a reasonable time to fix the issue before public disclosure, usually 90 days or another period we agree.',
         ],
-        'We will acknowledge reports within about 5 business days where possible, keep you updated on progress and credit you if you want. We do not offer a paid bug bounty. If you follow this policy in good faith, we will not pursue legal action against you for your research. That protection does not cover illegal acts or activity outside this policy. Google, OpenAI, Cloudflare, Freebuff Sites and GitHub are third-party services; report issues in them to the relevant provider.',
+        'We will acknowledge reports within about 5 business days where possible, keep you updated on progress and credit you if you want. We do not offer a paid bug bounty. If you follow this policy in good faith, we will not pursue legal action against you for your research. That protection does not cover illegal acts or activity outside this policy. Google, Groq, Cloudflare, Freebuff Sites and GitHub are third-party services; report issues in them to the relevant provider.',
       ],
     },
     {
