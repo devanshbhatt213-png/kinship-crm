@@ -56,9 +56,10 @@ bun run build:pages  # static public site only: dist-pages/ (landing + legal)
 ```
 
 `build:pages` sets the base path to `/` for the custom domain and writes
-`404.html`, `.nojekyll` and static folders for the legal routes into
-`dist-pages/`. Set `BASE_PATH=/kinship-crm/` only if you need to serve the site
-from the old GitHub project URL.
+`404.html`, `.nojekyll`, static folders for the legal routes and per-route
+canonical and Open Graph URLs into `dist-pages/`. Set `BASE_PATH=/kinship-crm/`
+only if you remove the custom domain in **Settings → Pages** and serve the site
+from the old GitHub project URL instead.
 
 ## Deploy
 
@@ -83,7 +84,10 @@ so the repository has no `CNAME` file. The record is managed in the
 | CNAME | `kinshipcrm.devs.li` | `devanshbhatt213-png.github.io` | 1800 |
 
 After the DNS check passes and GitHub issues the certificate, turn on
-**Enforce HTTPS**.
+**Enforce HTTPS**. The subdomain is provided under a revocable license and can
+be reclaimed if it breaks DEVS.LI's terms or looks abandoned. DEVS.LI gives each
+subdomain one DNS record, so a GitHub domain-verification TXT record cannot be
+added.
 
 ### Full workspace on Cloudflare Workers
 

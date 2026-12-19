@@ -7,7 +7,8 @@ import { defineConfig } from 'vite'
 // center) for GitHub Pages at the custom domain root (kinshipcrm.devs.li). The
 // normal build keeps the Cloudflare Worker, D1, R2 and sign-in so the CRM
 // workspace runs at /app. Set BASE_PATH only to serve the public site from a
-// subpath such as the old /kinship-crm/ project URL.
+// subpath such as the old /kinship-crm/ project URL after removing the custom
+// domain in the repository's Pages settings.
 export default defineConfig(({ mode }) => {
   const pages = mode === 'pages'
   return {
