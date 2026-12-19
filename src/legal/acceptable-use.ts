@@ -39,6 +39,7 @@ export const acceptableUse: LegalDocument = {
           'probe, scan, test or bypass the security or authentication of the Service, or access another account\'s data;',
           'disrupt, overload, crash or interfere with the Service or its infrastructure;',
           'scrape, crawl, harvest or extract data from the Service with automated tools without written permission, except ordinary indexing of public pages by search engines that respect robots.txt;',
+          'click ads on Kinship public pages artificially, or use bots, scripts or automated tools to generate ad impressions, clicks or other ad activity;',
           'reverse engineer or decompile the Service, except where the law expressly allows it;',
           'resell, sublicense, rent, time-share or white-label the Service without our written permission;',
           'use the Service to build a competing product, model or dataset, or to train AI systems on its output;',

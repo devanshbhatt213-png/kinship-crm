@@ -7,7 +7,7 @@ export const terms: LegalDocument = {
   icon: 'terms',
   summary: 'The rules for using Kinship, what you own, what we promise, and how disputes are handled.',
   plain:
-    "Kinship is a free, single-account CRM workspace with an optional AI agent. You own your content and you are responsible for having the right to store it. Use the Service lawfully, keep your own backups, check AI replies before relying on them, and understand that the Service is provided as-is with limits on liability.",
+    "Kinship is a free, single-account CRM workspace with an optional AI agent, funded by optional ads on its public pages. You own your content and you are responsible for having the right to store it. Use the Service lawfully, keep your own backups, check AI replies before relying on them, and understand that the Service is provided as-is with limits on liability.",
   sections: [
     {
       id: 'agreement',
@@ -30,7 +30,7 @@ export const terms: LegalDocument = {
       heading: 'The Service',
       body: [
         'Kinship is a single-account customer relationship management workspace. It lets you keep contacts, companies, deals, tasks, notes and files together. Sign-in is provided through Sign in with Google. An optional AI agent can answer questions about your records and, when you ask, create tasks, add notes or move a deal stage.',
-        'Kinship is currently free to use. We may add, change, limit or remove features, or stop offering the Service, at any time. We do not promise that the Service will always be available, uninterrupted or error-free, and we do not offer a service level agreement unless we agree to one separately in writing.',
+        'Kinship is currently free to use. The public pages may show Google ads to support the free Service; you can allow or turn off ads on those pages at any time, and ads never appear in the signed-in workspace. We may add, change, limit or remove features, or stop offering the Service, at any time. We do not promise that the Service will always be available, uninterrupted or error-free, and we do not offer a service level agreement unless we agree to one separately in writing.',
         'We may suspend the Service for maintenance, security or legal reasons. We will try to give reasonable notice when practical.',
       ],
     },
@@ -63,14 +63,14 @@ export const terms: LegalDocument = {
       id: 'third-parties',
       heading: 'Third-party services',
       body: [
-        'The Service relies on third-party services, including Google for sign-in, OpenAI for AI agent replies, Cloudflare for hosting, database and file storage, and Freebuff Sites for hosting the Worker deployment. Your use of those services may be subject to their own terms and privacy policies. We are not responsible for third-party services, and links to them do not mean we endorse them.',
+        'The Service relies on third-party services, including Google for sign-in and for optional AdSense ads on public pages, OpenAI for AI agent replies, Cloudflare for hosting, database and file storage, and Freebuff Sites for hosting the Worker deployment. Your use of those services may be subject to their own terms and privacy policies. We are not responsible for third-party services, and links to them do not mean we endorse them.',
       ],
     },
     {
       id: 'fees',
       heading: 'Fees',
       body: [
-        'Kinship is currently offered without charge. If we introduce paid features, we will tell you clearly before they take effect. We will not charge you unless you agree to the price and terms for those features.',
+        'Kinship is offered without charge and is supported by optional Google ads on its public pages. You can turn ads off at any time, and ads are never shown in the signed-in workspace. If we introduce paid features, we will tell you clearly before they take effect. We will not charge you unless you agree to the price and terms for those features.',
       ],
     },
     {
