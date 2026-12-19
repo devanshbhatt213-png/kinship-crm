@@ -80,7 +80,7 @@ export function Agent() {
       <div className="flex items-start justify-between gap-3">
         <PageHeader
           title="AI Agent"
-          subtitle={model ? `Powered by OpenAI · ${model}` : 'Ask about your pipeline and records'}
+          subtitle={model ? `AI model: ${model}` : 'Ask about your pipeline and records'}
           actions={
             items.length > 0 ? (
               <Button variant="ghost" size="sm" onClick={() => setConfirmClear(true)}>
@@ -94,7 +94,7 @@ export function Agent() {
 
       {!configured && !isLoading && (
         <div className="mt-4 rounded-card border border-warning/25 bg-warning-soft px-4 py-3 text-[13px] leading-relaxed text-warning">
-          The AI agent is not connected yet. Add an <code className="rounded-[5px] bg-surface/60 px-1.5 py-0.5 text-[12px]">OPENAI_API_KEY</code> secret to the server to turn it on.
+          The AI agent is not connected yet. Add an AI provider key in the <code className="rounded-[5px] bg-surface/60 px-1.5 py-0.5 text-[12px]">OPENAI_API_KEY</code> secret on the server to turn it on.
         </div>
       )}
 
