@@ -91,7 +91,7 @@ export function Settings() {
           )}
         </div>
         {me.capabilities.auth === 'development' && (
-          <p className="mt-2 text-[12.5px] text-faint">Sign in with Google is not configured on this server. Locally the app signs in you in as a development user; add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to use real Google accounts.</p>
+          <p className="mt-2 text-[12.5px] text-faint">Sign in with Google is not configured on this server. Locally the app signs you in as a development user; add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to use real Google accounts.</p>
         )}
       </section>
 
