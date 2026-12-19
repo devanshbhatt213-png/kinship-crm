@@ -99,7 +99,8 @@ contacts.post('/', async (c) => {
   await db.batch([
     db
       .prepare(
-        `INSERT INTO contacts (id, owner_sub, company_id, first_name, last_name, email, phone, title, status, hue, last_activity_at, created_at, updated_at)\n         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO contacts (id, owner_sub, company_id, first_name, last_name, email, phone, title, status, hue, last_activity_at, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(contactId, owner, body.companyId, body.firstName, body.lastName, body.email, body.phone, body.title, body.status, hueFor(body.firstName + body.lastName), t, t, t),
     db
@@ -129,7 +130,8 @@ contacts.patch('/:id', async (c) => {
   if (!merged.firstName) return c.json({ error: 'First name is required.' }, 400)
   await db
     .prepare(
-      `UPDATE contacts SET first_name = ?, last_name = ?, email = ?, phone = ?, title = ?, status = ?, company_id = ?, updated_at = ?\n       WHERE owner_sub = ? AND id = ?`,
+      `UPDATE contacts SET first_name = ?, last_name = ?, email = ?, phone = ?, title = ?, status = ?, company_id = ?, updated_at = ?
+       WHERE owner_sub = ? AND id = ?`,
     )
     .bind(merged.firstName, merged.lastName, merged.email, merged.phone, merged.title, merged.status, merged.companyId, now(), owner, contactId)
     .run()

@@ -7,21 +7,93 @@ import type { AppContext } from './env'
 // IF NOT EXISTS statements). Add new statements at the end for new columns or
 // tables; never edit existing ones in place once deployed.
 const SCHEMA = [
-  `CREATE TABLE IF NOT EXISTS workspaces (\n    owner_sub TEXT PRIMARY KEY,\n    name TEXT NOT NULL,\n    seeded_at INTEGER,\n    created_at INTEGER NOT NULL\n  )`,
-  `CREATE TABLE IF NOT EXISTS companies (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    name TEXT NOT NULL,\n    domain TEXT,\n    industry TEXT,\n    size TEXT,\n    location TEXT,\n    hue INTEGER NOT NULL DEFAULT 220,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  )`,
+  `CREATE TABLE IF NOT EXISTS workspaces (
+    owner_sub TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    seeded_at INTEGER,
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS companies (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    name TEXT NOT NULL,
+    domain TEXT,
+    industry TEXT,
+    size TEXT,
+    location TEXT,
+    hue INTEGER NOT NULL DEFAULT 220,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS companies_owner ON companies(owner_sub, name)`,
-  `CREATE TABLE IF NOT EXISTS contacts (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    company_id TEXT,\n    first_name TEXT NOT NULL,\n    last_name TEXT NOT NULL DEFAULT '',\n    email TEXT,\n    phone TEXT,\n    title TEXT,\n    status TEXT NOT NULL DEFAULT 'lead',\n    avatar_key TEXT,\n    hue INTEGER NOT NULL DEFAULT 220,\n    last_activity_at INTEGER NOT NULL,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  )`,
+  `CREATE TABLE IF NOT EXISTS contacts (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    company_id TEXT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL DEFAULT '',
+    email TEXT,
+    phone TEXT,
+    title TEXT,
+    status TEXT NOT NULL DEFAULT 'lead',
+    avatar_key TEXT,
+    hue INTEGER NOT NULL DEFAULT 220,
+    last_activity_at INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS contacts_owner ON contacts(owner_sub, last_activity_at DESC)`,
   `CREATE INDEX IF NOT EXISTS contacts_company ON contacts(owner_sub, company_id)`,
-  `CREATE TABLE IF NOT EXISTS deals (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    title TEXT NOT NULL,\n    company_id TEXT,\n    contact_id TEXT,\n    value INTEGER NOT NULL DEFAULT 0,\n    stage TEXT NOT NULL DEFAULT 'lead',\n    position REAL NOT NULL DEFAULT 0,\n    close_date TEXT,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n  )`,
+  `CREATE TABLE IF NOT EXISTS deals (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    title TEXT NOT NULL,
+    company_id TEXT,
+    contact_id TEXT,
+    value INTEGER NOT NULL DEFAULT 0,
+    stage TEXT NOT NULL DEFAULT 'lead',
+    position REAL NOT NULL DEFAULT 0,
+    close_date TEXT,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS deals_owner ON deals(owner_sub, stage, position)`,
-  `CREATE TABLE IF NOT EXISTS activities (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    body TEXT NOT NULL,\n    contact_id TEXT,\n    deal_id TEXT,\n    company_id TEXT,\n    created_at INTEGER NOT NULL\n  )`,
+  `CREATE TABLE IF NOT EXISTS activities (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    body TEXT NOT NULL,
+    contact_id TEXT,
+    deal_id TEXT,
+    company_id TEXT,
+    created_at INTEGER NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS activities_owner ON activities(owner_sub, created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS activities_contact ON activities(owner_sub, contact_id, created_at DESC)`,
   `CREATE INDEX IF NOT EXISTS activities_deal ON activities(owner_sub, deal_id, created_at DESC)`,
-  `CREATE TABLE IF NOT EXISTS tasks (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    title TEXT NOT NULL,\n    due_at INTEGER,\n    done_at INTEGER,\n    contact_id TEXT,\n    deal_id TEXT,\n    created_at INTEGER NOT NULL\n  )`,
+  `CREATE TABLE IF NOT EXISTS tasks (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    title TEXT NOT NULL,
+    due_at INTEGER,
+    done_at INTEGER,
+    contact_id TEXT,
+    deal_id TEXT,
+    created_at INTEGER NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS tasks_owner ON tasks(owner_sub, done_at, due_at)`,
-  `CREATE TABLE IF NOT EXISTS files (\n    id TEXT PRIMARY KEY,\n    owner_sub TEXT NOT NULL,\n    key TEXT NOT NULL,\n    name TEXT NOT NULL,\n    size INTEGER NOT NULL,\n    mime TEXT NOT NULL,\n    contact_id TEXT,\n    deal_id TEXT,\n    company_id TEXT,\n    created_at INTEGER NOT NULL\n  )`,
+  `CREATE TABLE IF NOT EXISTS files (
+    id TEXT PRIMARY KEY,
+    owner_sub TEXT NOT NULL,
+    key TEXT NOT NULL,
+    name TEXT NOT NULL,
+    size INTEGER NOT NULL,
+    mime TEXT NOT NULL,
+    contact_id TEXT,
+    deal_id TEXT,
+    company_id TEXT,
+    created_at INTEGER NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS files_owner ON files(owner_sub, created_at DESC)`,
 ]
 
