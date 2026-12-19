@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 
 import { APP_ENTRY, APP_ENTRY_LABEL, isStaticSite } from '../lib/site'
 import { usePageTitle } from '../lib/usePageTitle'
+import { AdSlot } from '../site/AdSlot'
 import { CookieNotice } from '../site/CookieNotice'
 import { HeroScene } from '../site/HeroScene'
 import { LiquidCursor } from '../site/LiquidCursor'
@@ -28,6 +29,7 @@ export function Landing() {
         <Marquee />
         <ProductSection />
         <WhySection />
+        <AdSlot />
         <SecuritySection />
         <FaqSection />
         <FinalCta />
@@ -367,7 +369,7 @@ function SecuritySection() {
     {
       icon: Cookie,
       title: 'Nothing extra in the background',
-      copy: 'No analytics scripts, no ad pixels, no data selling and no AI training on your workspace. The AI agent only sends OpenAI the records it needs to answer you.',
+      copy: 'No analytics scripts, no data selling and no AI training on your workspace. Google ads load only on public pages after you choose Allow ads, never inside your workspace. The AI agent only sends OpenAI the records it needs to answer you.',
     },
     {
       icon: FileText,
@@ -390,7 +392,7 @@ function SecuritySection() {
               Your pipeline is <span className="italic text-[#cbc7ff]">nobody else's</span> business.
             </h2>
             <p className="mt-5 max-w-[470px] text-[15.5px] leading-[1.75] text-[#f6f4fa]/65">
-              Kinship is built so your contacts, notes and files stay tied to your account. No ad trackers, no data selling, no noisy dashboards watching back.
+              Kinship is built so your contacts, notes and files stay tied to your account. No analytics, no data selling, no noisy dashboards watching back. Ads appear on public pages only, after you opt in.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
@@ -461,7 +463,7 @@ function FaqSection() {
       q: 'Who can see my data?',
       a: (
         <>
-          Only you, through your signed-in account. Every record is tied to your account identifier and scoped to it on the server. When you use the AI agent, the records it looks up are sent to OpenAI to write the reply, and OpenAI does not train its models on API data. We do not sell data or show ads. The{' '}
+          Only you, through your signed-in account. Every record is tied to your account identifier and scoped to it on the server. When you use the AI agent, the records it looks up are sent to OpenAI to write the reply, and OpenAI does not train its models on API data. We do not sell data. Ads run on public pages only, and only after you choose to allow them; your workspace never shows ads. The{' '}
           <Link to="/legal/privacy" className="faq-link">
             Privacy Policy
           </Link>{' '}
@@ -485,7 +487,7 @@ function FaqSection() {
       q: 'Do you use cookies or track me?',
       a: (
         <>
-          Only essential cookies for sign-in and security. There are no analytics, advertising pixels or cross-site trackers. The{' '}
+          Only essential cookies for sign-in and security, plus a saved choice for ads. There are no analytics or cross-site trackers. Google ads load on public pages only after you click Allow ads, and we request non-personalized ads. The{' '}
           <Link to="/legal/cookies" className="faq-link">
             Cookie Policy
           </Link>{' '}
@@ -495,7 +497,7 @@ function FaqSection() {
     },
     {
       q: 'Is Kinship free?',
-      a: 'Kinship is currently free to use, with no card required. If paid features are added, we will announce them clearly first and will not charge you without your agreement.',
+      a: 'Yes. Kinship is free to use, funded by optional ads on the public pages. You can turn ads off at any time, and no card is required. If paid features are added, we will announce them clearly first and will not charge you without your agreement.',
     },
     {
       q: 'Can I use Kinship with a team?',
