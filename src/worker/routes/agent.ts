@@ -9,7 +9,9 @@ import type { AgentMessage } from '../../shared/types'
 const HOUR = 3_600_000
 const DAY = 86_400_000
 const HOURLY_LIMIT = 20
-const DAILY_LIMIT = 60
+// The Groq free plan allows 100 requests a day per model for the whole
+// organisation, and one message can use more than one request.
+const DAILY_LIMIT = 40
 const MAX_MESSAGE = 4000
 
 type Row = Record<string, unknown>
@@ -69,7 +71,7 @@ agent.post('/messages', async (c) => {
 
   const configured = aiConfigured(c.env)
   if (!configured) {
-    return c.json({ error: 'ai_not_configured', message: 'The AI agent is not connected yet. Add an OpenAI API key on the server to turn it on.' }, 503)
+    return c.json({ error: 'ai_not_configured', message: 'The AI agent is not connected yet. Add an AI API key on the server to turn it on.' }, 503)
   }
 
   const t = now()
@@ -83,10 +85,10 @@ agent.post('/messages', async (c) => {
     .bind(t - HOUR, t - DAY, owner)
     .first<{ hour_count: number | null; day_count: number | null }>()
   if (Number(counts?.hour_count ?? 0) >= HOURLY_LIMIT) {
-    return c.json({ error: 'rate_limited', message: 'You reached the limit of 20 AI messages per hour. Try again later.' }, 429)
+    return c.json({ error: 'rate_limited', message: `You reached the limit of ${HOURLY_LIMIT} AI messages per hour. Try again later.` }, 429)
   }
   if (Number(counts?.day_count ?? 0) >= DAILY_LIMIT) {
-    return c.json({ error: 'rate_limited', message: 'You reached the limit of 60 AI messages per day. Try again tomorrow.' }, 429)
+    return c.json({ error: 'rate_limited', message: `You reached the limit of ${DAILY_LIMIT} AI messages per day. Try again tomorrow.` }, 429)
   }
 
   const historyRows = await db
