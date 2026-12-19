@@ -36,6 +36,9 @@ jobs:
         run: bun test tests
 
       - name: Build static public site
+        env:
+          VITE_ADSENSE_CLIENT: ${{ vars.VITE_ADSENSE_CLIENT }}
+          VITE_ADSENSE_SLOT: ${{ vars.VITE_ADSENSE_SLOT }}
         run: bun run build:pages
 
       - name: Configure Pages

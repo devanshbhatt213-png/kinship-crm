@@ -7,6 +7,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
+import { adsTxtLine } from '../src/shared/ads.ts'
+
 const root = fileURLToPath(new URL('../dist-pages/', import.meta.url))
 const siteUrl = 'https://kinshipcrm.devs.li/'
 const legalSlugs = ['privacy', 'terms', 'cookies', 'acceptable-use', 'security', 'dpa', 'legal-notice']
@@ -28,4 +30,8 @@ for (const dir of ['legal', ...legalSlugs.map((slug) => `legal/${slug}`)]) {
   writeFileSync(`${root}${dir}/index.html`, withRouteMeta(page, `${dir}/`))
 }
 writeFileSync(`${root}.nojekyll`, '')
-console.log('Prepared dist-pages for GitHub Pages: 404.html fallback, legal route folders and .nojekyll added.')
+const adsLine = adsTxtLine(process.env.VITE_ADSENSE_CLIENT)
+if (adsLine) writeFileSync(`${root}ads.txt`, adsLine)
+console.log(
+  `Prepared dist-pages for GitHub Pages: 404.html fallback, legal route folders${adsLine ? ', ads.txt' : ''} and .nojekyll added.`,
+)
