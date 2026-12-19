@@ -91,7 +91,7 @@ export function Settings() {
           )}
         </div>
         {me.capabilities.auth === 'development' && (
-          <p className="mt-2 text-[12.5px] text-faint">Sign in with Google is not configured on this server. Locally the app signs you in as a development user; add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to use real Google accounts.</p>
+          <p className="mt-2 text-[12.5px] text-faint">Sign in with Google is not configured on this server. Locally the app signs in you in as a development user; add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to use real Google accounts.</p>
         )}
       </section>
 
@@ -176,7 +176,7 @@ export function Settings() {
               ['Database', me.capabilities.database, 'Cloudflare D1 via the DB binding'],
               ['File storage', me.capabilities.files, 'Cloudflare R2 via the FILES binding'],
               ['Google sign-in', me.capabilities.auth === 'google', me.capabilities.auth === 'google' ? 'Google OAuth 2.0' : 'GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET not set'],
-              ['AI agent', me.capabilities.ai, me.capabilities.ai ? `OpenAI · ${me.capabilities.aiModel}` : 'OPENAI_API_KEY not set'],
+              ['AI agent', me.capabilities.ai, me.capabilities.ai ? `Model · ${me.capabilities.aiModel}` : 'OPENAI_API_KEY not set'],
             ] as [string, boolean, string][]
           ).map(([label, ok, detail]) => (
             <li key={label} className="flex h-13 items-center gap-3 px-4">
