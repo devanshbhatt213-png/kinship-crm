@@ -76,7 +76,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-3 pt-7 text-[12.5px] text-[#f6f4fa]/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Kinship. Made for people who remember names.</p>
-          <p>Essential cookies only. No ad trackers.</p>
+          <p>Essential cookies. Ads on public pages only, opt-in.</p>
         </div>
       </div>
     </footer>

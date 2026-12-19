@@ -73,6 +73,7 @@ export const dpa: LegalDocument = {
           '**Freebuff Sites** for hosting the Worker deployment and its environment secrets.',
           '**GitHub** for source code hosting, the public website and issue tracking. Workspace data is not stored there unless you choose to include it in a message or file you post.',
         ],
+        'Google AdSense runs on the public website only after a visitor opts in. It does not process workspace personal data and is not a subprocessor for this DPA.',
         'We will give notice of any intended addition or replacement of a subprocessor that processes workspace personal data by updating this page before the change takes effect. You may object on reasonable data protection grounds. If we cannot accommodate the objection, you may stop using the affected Service. We impose data protection obligations on subprocessors that are no less protective than this DPA, and we remain responsible for their performance.',
       ],
     },

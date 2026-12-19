@@ -41,9 +41,9 @@ export function CookieNotice() {
           <Cookie className="size-4.5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13.5px] font-semibold">Essential cookies only</p>
+          <p className="text-[13.5px] font-semibold">Essential cookies, optional ads</p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-[#5b596f]">
-            We use cookies to keep you signed in and keep the service secure. No ads or trackers.{' '}
+            We use essential cookies to keep you signed in and keep the service secure. Google ads load on public pages only after you allow them. No analytics trackers.{' '}
             <Link to="/legal/cookies" className="font-medium text-[#12112a] underline decoration-[#12112a]/30 underline-offset-2 hover:decoration-[#12112a]">
               Cookie Policy
             </Link>
