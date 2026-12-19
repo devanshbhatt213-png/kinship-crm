@@ -15,7 +15,7 @@ The repository contains two parts that share one codebase:
   Security Policy, Data Processing Addendum, Legal Notice & Disclaimers).
 - **Workspace** (`/app/*`): the signed-in CRM. It needs the Cloudflare Worker,
   D1 database, R2 bucket, Google OAuth credentials and, for the AI agent, an
-  OpenAI API key.
+  OpenAI-compatible API key (production uses Groq's free tier).
 
 ## Routes
 
@@ -37,14 +37,14 @@ generated for each legal route; other unknown paths use the `404.html` fallback.
 bun install
 bun run dev          # full app with local D1 and R2 (Cloudflare Vite plugin)
 bun run typecheck    # TypeScript check
-bun test tests       # Worker unit and flow tests (mocked Google + OpenAI)
+bun test tests       # Worker unit and flow tests (mocked Google + AI provider)
 ```
 
 On localhost without Google credentials, the workspace signs you in as a local
 development user so everything works before auth is provisioned. A new
 workspace is seeded with sample data; Settings can restore or clear it. To test
 real Google sign-in locally, copy `.dev.vars.example` to `.dev.vars`, fill in
-your Google OAuth client and OpenAI key, and add the redirect URI
+your Google OAuth client and AI API key, and add the redirect URI
 `http://localhost:5173/auth/google/callback` to the Google client.
 
 If the Cloudflare Vite plugin cannot start on your machine, you can still work
@@ -147,8 +147,16 @@ added.
    redirect URI `https://<your-site-host>/auth/google/callback`. Use an External
    audience and publish the app so any Google user can sign in.
 3. Add these secrets to the site: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
-   `OPENAI_API_KEY`. Optional: `OPENAI_MODEL` (default `gpt-6.3-astra`) and
-   `PUBLIC_ORIGIN` (overrides the request origin used for OAuth redirects).
+   `OPENAI_API_KEY`. Optional: `OPENAI_MODEL` (default `gpt-6.3-astra`),
+   `OPENAI_BASE_URL` (default `https://api.openai.com/v1`) and `PUBLIC_ORIGIN`
+   (overrides the request origin used for OAuth redirects). The AI variables
+   accept any OpenAI-compatible Chat Completions API. Production uses Groq's
+   free tier: `OPENAI_BASE_URL=https://api.groq.com/openai/v1`,
+   `OPENAI_MODEL=openai/gpt-oss-120b`, and `OPENAI_API_KEY` holds a Groq API
+   key. Zero Data Retention is enabled for Groq inference APIs. The Groq free
+   plan allows 10 requests a minute and 100 requests a day for that model,
+   shared by every workspace that uses the key; the Worker caps each user at
+   20 AI messages an hour and 40 a day.
 4. Run `bun run build`, then deploy `dist/crm` with the `DB` and `FILES`
    bindings. The Worker serves the built public site and the `/app` workspace
    from the same origin.
@@ -187,8 +195,8 @@ shows what is connected, the AI Agent page shows a notice until
 - `src/app/lib/site.ts` holds site URLs, the app entry link and `isStaticSite`.
 - `src/worker/` is the Hono API: `db.ts` owns the schema, `seed.ts` the sample
   data, `auth.ts` sessions and the loopback development user, `google.ts` the
-  Google OAuth flow, `agent.ts` the OpenAI tool-calling loop, `users.ts`
-  onboarding and workspace creation.
+  Google OAuth flow, `agent.ts` the OpenAI-compatible tool-calling loop,
+  `users.ts` onboarding and workspace creation.
 - `src/shared/types.ts` is the contract between the client and Worker.
 - `src/styles.css` holds the design tokens and public-site styles. Rounded
   controls use `corner-shape: squircle`; true circles add the `round` class or
