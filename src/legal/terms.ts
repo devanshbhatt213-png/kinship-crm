@@ -7,7 +7,7 @@ export const terms: LegalDocument = {
   icon: 'terms',
   summary: 'The rules for using Kinship, what you own, what we promise, and how disputes are handled.',
   plain:
-    "Kinship is a free, single-account CRM workspace. You own your content and you are responsible for having the right to store it. Use the Service lawfully, keep your own backups, and understand that the Service is provided as-is with limits on liability.",
+    "Kinship is a free, single-account CRM workspace with an optional AI agent. You own your content and you are responsible for having the right to store it. Use the Service lawfully, keep your own backups, check AI replies before relying on them, and understand that the Service is provided as-is with limits on liability.",
   sections: [
     {
       id: 'agreement',
@@ -29,7 +29,7 @@ export const terms: LegalDocument = {
       id: 'service',
       heading: 'The Service',
       body: [
-        'Kinship is a single-account customer relationship management workspace. It lets you keep contacts, companies, deals, tasks, notes and files together. Sign-in is provided through Sign in with Freebuff.',
+        'Kinship is a single-account customer relationship management workspace. It lets you keep contacts, companies, deals, tasks, notes and files together. Sign-in is provided through Sign in with Google. An optional AI agent can answer questions about your records and, when you ask, create tasks, add notes or move a deal stage.',
         'Kinship is currently free to use. We may add, change, limit or remove features, or stop offering the Service, at any time. We do not promise that the Service will always be available, uninterrupted or error-free, and we do not offer a service level agreement unless we agree to one separately in writing.',
         'We may suspend the Service for maintenance, security or legal reasons. We will try to give reasonable notice when practical.',
       ],
@@ -38,7 +38,7 @@ export const terms: LegalDocument = {
       id: 'accounts',
       heading: 'Your account and security',
       body: [
-        'You need a Freebuff account to access the workspace. You are responsible for your Freebuff account and for keeping your sign-in details secure. Do not share your account or let another person use it. Tell us promptly if you believe your account or workspace has been compromised.',
+        'You need a Google account to access the workspace. You are responsible for your Google account and for keeping your sign-in details secure. Do not share your account or let another person use it. Tell us promptly if you believe your account or workspace has been compromised.',
         'You are responsible for activity carried out through your account, except where that activity is caused by our breach of these Terms or by something outside your control.',
       ],
     },
@@ -48,7 +48,7 @@ export const terms: LegalDocument = {
       body: [
         'You keep ownership of the content you put in the workspace, including contacts, companies, deals, notes, tasks and files ("Your Content"). You give us a limited, worldwide, non-exclusive, royalty-free licence to host, store, copy, process, transmit and display Your Content only as needed to provide, secure and support the Service. This licence ends when Your Content is deleted, except for backup copies that expire on their normal cycle and content we must keep by law.',
         'You are responsible for Your Content. You confirm that you have the rights and lawful basis needed to add it, including any personal data about your contacts. If you are a business using Kinship for customer data, you are the controller of that data and must give any notices and obtain any consents the law requires. Do not add sensitive personal data, such as government identifiers, financial account numbers, health records, biometric data, passwords or children\'s data, unless you have a lawful basis and appropriate safeguards. Kinship is not designed for that information.',
-        'We do not use Your Content for advertising or to train AI models. We do not review Your Content except when needed to investigate a reported violation, keep the Service secure, or comply with law.',
+        'We do not use Your Content for advertising or to train AI models. When you use the AI agent, we send your message, recent chat history and the records the agent looks up to OpenAI to generate a reply; under OpenAI\'s API terms, that data is not used to train its models. The agent acts only on your workspace and only makes changes you ask for. We do not review Your Content except when needed to investigate a reported violation, keep the Service secure, or comply with law.',
         'Keep independent copies of anything important. The Service is not a backup service.',
       ],
     },
@@ -63,7 +63,7 @@ export const terms: LegalDocument = {
       id: 'third-parties',
       heading: 'Third-party services',
       body: [
-        'The Service relies on third-party services, including Freebuff for sign-in and Cloudflare for hosting, database and file storage. Your use of those services may be subject to their own terms and privacy policies. We are not responsible for third-party services, and links to them do not mean we endorse them.',
+        'The Service relies on third-party services, including Google for sign-in, OpenAI for AI agent replies, Cloudflare for hosting, database and file storage, and Freebuff Sites for hosting the Worker deployment. Your use of those services may be subject to their own terms and privacy policies. We are not responsible for third-party services, and links to them do not mean we endorse them.',
       ],
     },
     {
@@ -87,6 +87,7 @@ export const terms: LegalDocument = {
       body: [
         'To the fullest extent permitted by law, the Service is provided "as is" and "as available". We disclaim all warranties, whether express, implied or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, accuracy and non-infringement. We do not warrant that the Service will be uninterrupted, secure or error-free, or that data will not be lost or altered.',
         'Information on the website, including sample records, product descriptions and legal documents, is provided for general information only and is not legal, financial, tax or other professional advice. The sample contacts, companies and deals shown on the website are illustrative.',
+        'AI agent replies are generated automatically and can be wrong, incomplete or out of date. They are not professional advice. Check important details before you act on a reply, and review any task, note or deal change the agent makes at your request.',
         'Nothing in these Terms excludes or limits a warranty or right that cannot lawfully be excluded or limited, including your mandatory consumer rights.',
       ],
     },

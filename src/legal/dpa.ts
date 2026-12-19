@@ -7,7 +7,7 @@ export const dpa: LegalDocument = {
   icon: 'dpa',
   summary: 'Contract terms for businesses that use Kinship to process personal data about their contacts.',
   plain:
-    'If you use Kinship for business contact data, you are the controller and Kinship is your processor. We process data only to run the Service, use listed subprocessors such as Cloudflare and Freebuff, help with data subject requests and breaches, and delete data when you clear it or leave.',
+    'If you use Kinship for business contact data, you are the controller and Kinship is your processor. We process data only to run the Service, use listed subprocessors such as Google, OpenAI, Cloudflare and Freebuff Sites, help with data subject requests and breaches, and delete data when you clear it or leave.',
   sections: [
     {
       id: 'scope',
@@ -31,9 +31,9 @@ export const dpa: LegalDocument = {
       body: [
         '**Subject matter:** providing the Kinship CRM workspace and related support.',
         '**Duration:** while your workspace is active, plus the limited period described in the retention section of our [Privacy Policy](/legal/privacy).',
-        '**Nature and purpose:** storage, retrieval, organisation, searching, display, transmission, backup and deletion of workspace records to provide the Service.',
+        '**Nature and purpose:** storage, retrieval, organisation, searching, display, transmission, backup and deletion of workspace records to provide the Service, and, when you use the AI agent, sending your prompt, recent chat history and the records the agent looks up to OpenAI to generate a reply.',
         '**Categories of data subjects:** your contacts, leads, customers, clients, colleagues and other individuals whose data you choose to add.',
-        '**Types of personal data:** identifiers, contact details, job titles, employer details, notes and communications you log, profile photos and files you attach.',
+        '**Types of personal data:** identifiers, contact details, job titles, employer details, notes and communications you log, profile photos, files you attach, onboarding details about the workspace user and AI chat messages.',
         '**Sensitive data:** the Service is not intended for special category or sensitive personal data. Do not add it unless you have a lawful basis and suitable safeguards.',
         '**Frequency:** continuous while you use the Service.',
       ],
@@ -45,6 +45,7 @@ export const dpa: LegalDocument = {
         'We will:',
         [
           'process personal data only on your documented instructions, which are these Terms, this DPA and your configuration and use of the Service, unless the law requires us to act otherwise (in which case we will tell you unless prohibited by law);',
+          'send records to OpenAI for AI agent replies only when the workspace user sends an agent request, and only as needed to answer that request;',
           'tell you promptly if an instruction appears to break applicable data protection law;',
           'keep personnel and contractors who handle personal data bound by confidentiality and give access only where needed;',
           'take reasonable steps to make sure anyone processing personal data is reliable and trained as appropriate;',
@@ -66,8 +67,10 @@ export const dpa: LegalDocument = {
       body: [
         'You authorise us to use these subprocessors:',
         [
-          '**Freebuff** for Sign in with Freebuff and account authentication.',
+          '**Google** for Sign in with Google and account authentication.',
+          '**OpenAI** for generating AI agent replies. Prompts, relevant chat history and the records the agent looks up are sent to OpenAI and are not used to train its models under its API terms.',
           '**Cloudflare** for hosting, compute (Workers), database (D1) and file storage (R2).',
+          '**Freebuff Sites** for hosting the Worker deployment and its environment secrets.',
           '**GitHub** for source code hosting, the public website and issue tracking. Workspace data is not stored there unless you choose to include it in a message or file you post.',
         ],
         'We will give notice of any intended addition or replacement of a subprocessor that processes workspace personal data by updating this page before the change takes effect. You may object on reasonable data protection grounds. If we cannot accommodate the objection, you may stop using the affected Service. We impose data protection obligations on subprocessors that are no less protective than this DPA, and we remain responsible for their performance.',
@@ -105,7 +108,7 @@ export const dpa: LegalDocument = {
       id: 'deletion',
       heading: 'Return and deletion',
       body: [
-        'You can delete individual records, clear the workspace in Settings, or ask us to delete workspace data through the [issue tracker](https://github.com/devanshbhatt213-png/kinship-crm/issues). On termination, we will delete workspace personal data on your instruction or after a reasonable period, unless the law requires us to keep it. Backup copies are deleted or overwritten on their normal cycle. We will confirm deletion in writing on reasonable request.',
+        'You can delete individual records, clear the AI chat with New chat, clear the workspace in Settings, or ask us to delete workspace data through the [issue tracker](https://github.com/devanshbhatt213-png/kinship-crm/issues). On termination, we will delete workspace personal data on your instruction or after a reasonable period, unless the law requires us to keep it. Backup copies are deleted or overwritten on their normal cycle. We will confirm deletion in writing on reasonable request.',
       ],
     },
     {

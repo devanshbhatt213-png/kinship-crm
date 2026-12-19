@@ -7,7 +7,7 @@ export const privacy: LegalDocument = {
   icon: 'privacy',
   summary: 'What we collect, why we collect it, who helps us run Kinship, and how to exercise your privacy rights.',
   plain:
-    'We collect only what Kinship needs to work: your Freebuff sign-in details and the records you choose to put in your workspace. We do not sell your data, show ads, or use workspace content to train AI models. You can clear your workspace in Settings.',
+    'We collect only what Kinship needs to work: your Google sign-in details, the details you add during onboarding, the records you put in your workspace and, if you use the AI agent, your chat messages. We do not sell your data or show ads, and we do not use workspace content to train AI models. You can clear your workspace in Settings.',
   sections: [
     {
       id: 'who-we-are',
@@ -15,16 +15,18 @@ export const privacy: LegalDocument = {
       body: [
         'Kinship is a quiet CRM made of a public website and a signed-in workspace (the "Service"). The Service is operated by the owner of the [devanshbhatt213-png](https://github.com/devanshbhatt213-png) GitHub account ("Kinship", "we", "us" or "our"). This policy explains how we handle personal data when you visit the website, sign in or use the workspace.',
         'If you use Kinship to manage contacts for a business or another organisation, you may be the "controller" of that contact data and we act as your "processor". Our [Data Processing Addendum](/legal/dpa) covers that role. If you use Kinship for yourself, we handle your workspace data as described here.',
-        'This policy does not cover third-party websites or services, including Freebuff, Cloudflare and GitHub. They have their own privacy policies.',
+        'This policy does not cover third-party websites or services, including Google, OpenAI, Cloudflare, Freebuff Sites and GitHub. They have their own privacy policies.',
       ],
     },
     {
       id: 'data-we-collect',
       heading: 'Personal data we collect',
       body: [
-        '**Account data.** Sign in with Freebuff shares your name, email address, profile photo (if your Freebuff account has one), account identifier and whether your email is verified. We do not receive or store your Freebuff password.',
-        '**Workspace content.** This is the information you add to Kinship: workspace name; contacts (such as names, email addresses, phone numbers, job titles, status and profile photos); companies; deals; tasks; notes, calls, emails and meetings you log; and files or images you attach.',
-        '**Technical data.** Our hosting provider processes standard request data such as IP address, browser and device type, requested URL, timestamps and security events. Our sign-in provider sets session cookies. See the [Cookie Policy](/legal/cookies).',
+        '**Account data.** Sign in with Google shares your name, email address, profile photo (if your Google account has one), account identifier and whether your email is verified. We do not receive or store your Google password.',
+        '**Onboarding details.** After your first sign-in you tell us your full name, company or organisation, role, team size and, optionally, a short goal. You can change these in Settings at any time.',
+        '**Workspace content.** This is the information you add to Kinship: workspace name; contacts (such as names, email addresses, phone numbers, job titles, status and profile photos); companies; deals; tasks; notes, calls, emails and meetings you log; files or images you attach; and the messages you exchange with the AI agent.',
+        '**AI agent processing.** When you send a message to the AI agent, we send that message, recent chat history, your onboarding details and the workspace records the agent looks up to OpenAI to generate a reply. Under OpenAI\'s API terms, this data is not used to train its models. The agent only looks up records in your own workspace.',
+        '**Technical data.** Our hosting provider processes standard request data such as IP address, browser and device type, requested URL, timestamps and security events. Kinship sets session cookies to keep you signed in. See the [Cookie Policy](/legal/cookies).',
         '**Messages you send us.** If you contact us through GitHub, we receive the information you include, such as your GitHub username and message. Public issues are visible to everyone, so do not put personal or confidential information in one.',
         'Do not add sensitive personal data to Kinship. This includes government identifiers, financial account numbers, health records, biometric data, precise location, passwords or data about children. The Service is not designed for that information.',
       ],
@@ -36,12 +38,13 @@ export const privacy: LegalDocument = {
         'We use personal data only to:',
         [
           'provide, run, secure and maintain the Service, including signing you in, storing and displaying your records, and handling files you attach;',
+          'answer your AI agent requests and carry out the actions you ask it to take;',
           'keep your workspace separate from other accounts and prevent fraud, abuse and security incidents;',
           'respond to your questions, reports and legal requests;',
           'comply with applicable law and enforce our [Terms of Service](/legal/terms);',
           'understand and fix technical problems using aggregated, non-identifying service health information.',
         ],
-        'We do not sell personal data. We do not use workspace content for advertising, behavioural profiling, or to train artificial intelligence models. We do not make decisions about you with legal or similarly significant effects based solely on automated processing.',
+        'We do not sell personal data. We do not use workspace content for advertising or behavioural profiling, and we do not use it to train artificial intelligence models. Our AI provider processes agent requests only to generate replies and, under its API terms, does not use that data to train its models. We do not make decisions about you with legal or similarly significant effects based solely on automated processing.',
       ],
     },
     {
@@ -63,8 +66,10 @@ export const privacy: LegalDocument = {
       body: [
         'We share personal data only with providers that help us run Kinship, and only as needed:',
         [
-          '**Freebuff** provides Sign in with Freebuff. It handles your account identity and sign-in session.',
+          '**Google** provides Sign in with Google. It handles your account identity and sign-in, and receives standard sign-in data when you choose to continue with Google.',
+          '**OpenAI** provides the AI agent. It processes your prompts, relevant chat history and the workspace records the agent looks up in order to generate replies. OpenAI does not use API data to train its models.',
           '**Cloudflare** hosts the Service and provides the database (D1), file storage (R2) and network security.',
+          '**Freebuff Sites** hosts the Worker deployment and its environment secrets.',
           '**GitHub** hosts the public source code, public website files and issue tracker. Workspace data is not stored in the GitHub repository.',
           '**Authorities or advisers** when required by law, or to establish, exercise or defend legal claims.',
         ],
@@ -76,7 +81,7 @@ export const privacy: LegalDocument = {
       id: 'retention',
       heading: 'How long we keep data',
       body: [
-        'We keep workspace content while your workspace remains active and as needed to provide the Service. You can restore sample data or clear your workspace at any time in Settings. Clearing your workspace deletes its companies, contacts, deals, tasks, notes and file records, and removes the stored files from Kinship’s storage.',
+        'We keep workspace content and AI chat messages while your workspace remains active and as needed to provide the Service. You can restore sample data or clear your workspace at any time in Settings. Clearing your workspace deletes its companies, contacts, deals, tasks, notes, file records and AI chat messages, and removes the stored files from Kinship’s storage. You can clear only the AI chat with New chat on the AI Agent page.',
         'Server logs and security records are kept for a limited period needed for security and troubleshooting, then deleted or overwritten under our providers’ standard cycles. Backup copies may remain for a limited period before they expire. We may keep limited records longer if the law requires it or to resolve disputes.',
         'To request deletion of your account-related data, contact us through the [project issue tracker](https://github.com/devanshbhatt213-png/kinship-crm/issues). Ask for a private channel before sharing any sensitive details. We may need to verify that you control the account.',
       ],
@@ -86,14 +91,14 @@ export const privacy: LegalDocument = {
       heading: 'How we protect data',
       body: [
         'We use HTTPS, access controls, per-account data separation, same-origin checks for changes, and private cache rules for signed-in responses. Files are served through Kinship after we check that the signed-in account owns them. You can read more in our [Security Policy](/legal/security).',
-        'No online service is completely secure. Please use a secure Freebuff account, sign out on shared devices, and keep independent copies of important files.',
+        'No online service is completely secure. Please use a secure Google account, sign out on shared devices, and keep independent copies of important files.',
       ],
     },
     {
       id: 'transfers',
       heading: 'International data transfers',
       body: [
-        'Freebuff, Cloudflare and GitHub operate globally, so personal data may be processed in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission Standard Contractual Clauses or the UK International Data Transfer Addendum, together with our providers’ safeguards.',
+        'Google, OpenAI, Cloudflare, Freebuff Sites and GitHub operate globally, so personal data may be processed in countries other than your own, including the United States. Where required by law, we rely on appropriate safeguards such as the European Commission Standard Contractual Clauses or the UK International Data Transfer Addendum, together with our providers’ safeguards.',
       ],
     },
     {
