@@ -98,10 +98,50 @@ export interface StoredFile {
   createdAt: number
 }
 
+export const PROFILE_ROLES = [
+  'Founder or co-founder',
+  'Sales or business development',
+  'Marketing or growth',
+  'Operations',
+  'Freelancer or consultant',
+  'Customer success',
+  'Other',
+] as const
+
+export const TEAM_SIZES = ['Just me', '2 to 10', '11 to 50', '51 to 200', '201 to 500', '501 to 1000', '1000+'] as const
+
+export interface UserProfile {
+  sub: string
+  name?: string
+  email?: string
+  picture?: string
+  onboarded: boolean
+  role: string | null
+  company: string | null
+  companySize: string | null
+  goal: string | null
+}
+
 export interface Me {
-  user: { sub: string; name?: string; email?: string; picture?: string }
-  workspace: { name: string; seededAt: number | null }
-  capabilities: { database: boolean; files: boolean; auth: 'freebuff' | 'development' }
+  user: UserProfile
+  workspace: { name: string; seededAt: number | null } | null
+  capabilities: { database: boolean; files: boolean; auth: 'google' | 'development'; ai: boolean; aiModel: string | null }
+}
+
+export interface AuthStatus {
+  mode: 'google' | 'development' | 'off'
+  database: boolean
+  files: boolean
+  ai: boolean
+  model: string | null
+}
+
+export interface AgentMessage {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  actions?: string[]
+  createdAt: number
 }
 
 export interface Overview {

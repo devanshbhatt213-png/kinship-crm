@@ -1,37 +1,12 @@
 import { Hono } from 'hono'
 
-import { authMode, privateJson } from '../auth'
+import { privateJson } from '../auth'
 import { ACTIVITY_SELECT, TASK_SELECT, mapActivity, mapTask, now } from '../db'
 import type { AppContext } from '../env'
 import { clearWorkspace, seedWorkspace } from '../seed'
-import type { DealStage, Me, Overview } from '../../shared/types'
+import type { DealStage, Overview } from '../../shared/types'
 
 export const workspace = new Hono<AppContext>()
-
-async function ensureWorkspace(db: D1Database, owner: string, name: string) {
-  const row = await db.prepare(`SELECT name, seeded_at FROM workspaces WHERE owner_sub = ?`).bind(owner).first<{ name: string; seeded_at: number | null }>()
-  if (row) return row
-  await db.prepare(`INSERT INTO workspaces (owner_sub, name, created_at) VALUES (?, ?, ?)`).bind(owner, name, now()).run()
-  // A brand-new workspace gets sample data so the product is furnished on first open.
-  await seedWorkspace(db, owner)
-  return { name, seeded_at: now() }
-}
-
-workspace.get('/me', async (c) => {
-  const user = c.get('user')
-  const db = c.get('db')
-  const ws = await ensureWorkspace(db, user.sub, `${user.name?.split(' ')[0] ?? 'Your'}'s workspace`)
-  const body: Me = {
-    user: { sub: user.sub, name: user.name, email: user.email, picture: user.picture },
-    workspace: { name: ws.name, seededAt: ws.seeded_at },
-    capabilities: {
-      database: true,
-      files: Boolean(c.env.FILES),
-      auth: authMode(c.env, c.req.raw) === 'freebuff' ? 'freebuff' : 'development',
-    },
-  }
-  return privateJson(c, body)
-})
 
 workspace.patch('/workspace', async (c) => {
   const { name } = await c.req.json<{ name?: string }>()

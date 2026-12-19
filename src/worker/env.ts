@@ -1,20 +1,28 @@
-import type { FreebuffUser } from '@freebuff/auth'
+import type { AuthUser } from './auth'
+import type { UserRecord } from './users'
 
 export interface Env {
   ASSETS: Fetcher
-  // Attached by Freebuff Sites once provisioned (sites_add_storage). Optional so
-  // the app can explain what is missing instead of crashing.
+  // Attached by Freebuff Sites once provisioned (sites_setup add_storage).
   DB?: D1Database
   FILES?: R2Bucket
-  // Injected on deploy once Sign in with Freebuff is enabled (sites_enable_auth).
-  FREEBUFF_CLIENT_ID?: string
-  FREEBUFF_ISSUER?: string
+  // Public origin used for OAuth redirects and same-origin checks. Sites
+  // injects APP_ORIGIN when auth is enabled; PUBLIC_ORIGIN can override it.
   APP_ORIGIN?: string
+  PUBLIC_ORIGIN?: string
+  // Sign in with Google (Google Auth Platform web client).
+  GOOGLE_CLIENT_ID?: string
+  GOOGLE_CLIENT_SECRET?: string
+  // AI agent (OpenAI API).
+  OPENAI_API_KEY?: string
+  OPENAI_MODEL?: string
+  OPENAI_BASE_URL?: string
 }
 
 export type Variables = {
-  user: FreebuffUser
+  user: AuthUser
   db: D1Database
+  profile: UserRecord
 }
 
 export type AppContext = { Bindings: Env; Variables: Variables }
