@@ -71,9 +71,9 @@ export function LegalHub() {
       <section className="mx-auto max-w-[1180px] px-5 pt-12 sm:px-8 sm:pt-16">
         <div className="grid overflow-hidden rounded-[28px] border border-[#5a55de]/12 bg-[#eeedfc] md:grid-cols-3">
           {[
-            ['Your data stays yours.', 'We do not sell it, show ads against it or train AI models on it. You can clear your workspace in Settings.'],
-            ['Only essential cookies.', 'Cookies keep you signed in and the Service secure. No analytics or advertising trackers.'],
-            ['No hidden charges.', 'Kinship is currently free. We will not charge you without clear notice and your agreement.'],
+            ['Your data stays yours.', 'We do not sell it, show ads in your workspace or train AI models on it. You can clear your workspace in Settings.'],
+            ['Essential cookies, opt-in ads.', 'Cookies keep you signed in. Google ads load on public pages only after you allow them. No analytics trackers.'],
+            ['No hidden charges.', 'Kinship is free, funded by optional ads on public pages. We will not charge you without clear notice and your agreement.'],
           ].map(([title, copy], index) => (
             <div key={title} className={`p-6 sm:p-7 ${index > 0 ? 'border-t border-[#5a55de]/12 md:border-l md:border-t-0' : ''}`}>
               <p className="font-display text-[22px] font-medium leading-tight tracking-[-0.02em] text-[#1d1a52]">{title}</p>
