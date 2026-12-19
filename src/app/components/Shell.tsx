@@ -110,7 +110,7 @@ export function Shell() {
       <aside className="hidden w-[236px] shrink-0 lg:block">{sidebar}</aside>
 
       {/* Mobile top bar */}
-      <div className="fixed inset-x-0 top-0 z-30 flex h-12 items-center justify-between border-b border-line bg-[#f5f5f7]/90 px-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 top-0 z-30 flex h-12 items-center justify-between border-b border-line bg-bg/90 px-3 backdrop-blur lg:hidden">
         <button type="button" aria-label="Open menu" onClick={() => setMobileOpen(true)} className="grid size-9 place-items-center rounded-control">
           <MenuIcon className="size-5" />
         </button>
